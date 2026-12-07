@@ -21,6 +21,7 @@ Unless an entry or its notes describe a different fallback, a `Text/JSON` boolea
 | `ENABLE_USER_DELETE_EMAIL` | Text/JSON   | No       | Whether to allow users to delete emails                                | `false`              | `true` |
 | `ENABLE_MAIL_READ_STATUS`  | Text/JSON   | No       | Enables read/unread mail state. Upgrade the database schema before enabling | `false` | `true` |
 | `ENABLE_MAIL_PROCESSING`   | Text/JSON   | No       | Enable on-demand summaries and translation via the [site AI service](./feature/ai-extract#mail-processing), independently of automatic extraction | `false` | `true` |
+| `ENABLE_CUSTOM_MAIL_PROCESSING` | Text/JSON | No | Allow [browser-configured models](./feature/ai-extract#custom-mail-models) for mailboxes without access to a site model | `false` | `true` |
 | `ENABLE_MAIL_PROCESSING_READ_FROM_SERVER` | Text/JSON | No | Read and parse the stored email for summaries and translation instead of accepting browser-provided content | `false` | `true` |
 | `MAIL_PROCESSING_MAX_INPUT_LENGTH` | Text/JSON | No | Model input character limit for both modes, up to 120,000; the model's own limits still apply | `24000` | `36000` |
 | `MAIL_PROCESSING_PROVIDER` | Text        | When enabled | Site-model provider for on-demand summaries and translation | None | `workers-ai` |
@@ -197,6 +198,7 @@ When `ADMIN_API_IP_WHITELIST` is unset or empty, source IPs are not restricted. 
 
 | Variable Name        | Type      | Required | Description                                                                 | Default / When unset | Example |
 | -------------------- | --------- | -------- | --------------------------------------------------------------------------- | -------------------- | ------- |
+| `TELEGRAM_WEBHOOK_SECRET` | Secret | No | Authenticates Telegram webhook deliveries. Leave unset for legacy setups. [Telegram](./feature/telegram.md#webhook-authentication) | — | — |
 | `TG_MAX_ADDRESS`     | Number    | No       | Maximum number of mailboxes that can be bound to the Telegram Bot           | `5`                  | `5`     |
 | `TG_BOT_INFO`        | Text      | No       | Predefined Bot info can reduce webhook latency                              | Empty; queried at runtime | `{}` |
 | `TG_ALLOW_USER_LANG` | Text/JSON | No       | Allow users to switch language via `/lang` command                          | `false`              | `true`  |
@@ -230,7 +232,7 @@ Admin or `SUBDOMAIN_FORWARD_ADDRESS_LIST` rules targeting addresses under domain
 >
 > Domain, sender and recipient filters must all match; empty filters are ignored. Regex matching is case-insensitive against the full envelope address, not MIME headers. For example, `{"domains":["example.com"],"forward":"admin@example.com","recipientPatterns":["^[^@]*admin[^@]*@"]}` routes recipients containing `admin` to the internal admin mailbox. Disable “Block receive unknown address email” if the original recipient is not a registered mailbox. Existing rejection, forwarding and deletion behavior is unchanged; no database migration is required.
 >
-> Regex pattern max length is 200 characters to prevent ReDoS attacks
+> The forwarding pattern limit is 200 characters. Review regular expressions for expensive backtracking; the length limit alone does not prevent ReDoS.
 >
 > ```toml
 > SUBDOMAIN_FORWARD_ADDRESS_LIST = """
