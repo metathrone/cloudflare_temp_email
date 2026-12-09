@@ -14,7 +14,11 @@
 
 ### Novedades
 
+- feat: |Frontend| Añadir un idioma de interfaz en árabe (`ar`) con diseño de derecha a izquierda, fuentes compatibles con el árabe y una traducción completa; el árabe también está disponible como idioma de destino para la traducción de correos.
+
 ### Correcciones de errores
+
+- fix: |Configuración| Se usa el valor predeterminado para ajustes numéricos no válidos o no finitos (como una cadena vacía, `12abc` o `Infinity`), y se conserva el valor entero anterior de cadenas numéricas como `1e3`.
 
 ### Mejoras
 

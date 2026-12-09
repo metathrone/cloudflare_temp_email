@@ -105,18 +105,17 @@ export const getIntValue = (
     defaultValue: number = 0
 ): number => {
     if (typeof value === "number") {
-        return value;
+        return Number.isFinite(value) ? Math.trunc(value) : defaultValue;
     }
-    if (typeof value === "string") {
-        try {
-            return parseInt(value);
-        } catch (e) {
-            console.error(`Failed to parse int value: ${value}`);
-        }
-    }
-    return defaultValue;
-}
+    if (typeof value !== "string" || value.trim() === "") return defaultValue;
 
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) return defaultValue;
+
+    // Validate the whole string, then keep the legacy integer interpretation.
+    const integer = parseInt(value);
+    return Number.isFinite(integer) ? integer : Math.trunc(parsed);
+};
 export const getStringArray = (
     value: string | string[] | undefined | null
 ): string[] => {
