@@ -7,20 +7,30 @@
   <a href="CHANGELOG.JA.md">日本語</a> |
   <a href="CHANGELOG.ES.md">Español</a> |
   <a href="CHANGELOG.PT-BR.md">Português (Brasil)</a> |
-  <a href="CHANGELOG.DE.md">Deutsch</a>
+  <a href="CHANGELOG.DE.md">Deutsch</a> |
+  <a href="CHANGELOG.AR.md">العربية</a> |
+  <a href="CHANGELOG.ZH-HANT.md">繁體中文</a> |
+  <a href="CHANGELOG.FR.md">Français</a> |
+  <a href="CHANGELOG.RU.md">Русский</a> |
+  <a href="CHANGELOG.IT.md">Italiano</a>
 </p>
 
 ## v1.16.0(main)
 
 ### Novedades
 
+- feat: |i18n| Añadir chino tradicional, francés, ruso e italiano a la interfaz, Worker, Telegram y la documentación.
+- feat: |i18n| Localizar los errores de Worker y la selección de idioma de Telegram, y añadir la documentación en árabe
 - feat: |Frontend| Añadir un idioma de interfaz en árabe (`ar`) con diseño de derecha a izquierda, fuentes compatibles con el árabe y una traducción completa; el árabe también está disponible como idioma de destino para la traducción de correos.
 
 ### Correcciones de errores
 
+- fix: |Frontend| Mantener visible el menú de idioma de la interfaz en árabe tanto en ordenadores como en móviles.
 - fix: |Configuración| Se usa el valor predeterminado para ajustes numéricos no válidos o no finitos (como una cadena vacía, `12abc` o `Infinity`), y se conserva el valor entero anterior de cadenas numéricas como `1e3`.
 
 ### Mejoras
+
+- perf: |Buzón| La bandeja principal y el modo simple omiten el recuento por defecto. Activa «Mostrar el total de páginas» en Apariencia para usar el recuento en la paginación.
 
 ## v1.15.0
 

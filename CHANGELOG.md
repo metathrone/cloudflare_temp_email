@@ -7,20 +7,30 @@
   <a href="docs/changelog/CHANGELOG.JA.md">日本語</a> |
   <a href="docs/changelog/CHANGELOG.ES.md">Español</a> |
   <a href="docs/changelog/CHANGELOG.PT-BR.md">Português (Brasil)</a> |
-  <a href="docs/changelog/CHANGELOG.DE.md">Deutsch</a>
+  <a href="docs/changelog/CHANGELOG.DE.md">Deutsch</a> |
+  <a href="docs/changelog/CHANGELOG.AR.md">العربية</a> |
+  <a href="docs/changelog/CHANGELOG.ZH-HANT.md">繁體中文</a> |
+  <a href="docs/changelog/CHANGELOG.FR.md">Français</a> |
+  <a href="docs/changelog/CHANGELOG.RU.md">Русский</a> |
+  <a href="docs/changelog/CHANGELOG.IT.md">Italiano</a>
 </p>
 
 ## v1.16.0(main)
 
 ### Features
 
+- feat: |i18n| Add Traditional Chinese, French, Russian, and Italian across the interface, Worker, Telegram, and documentation.
+- feat: |i18n| Add localized Worker errors, Telegram language selection, and Arabic documentation
 - feat: |Frontend| Add an Arabic (`ar`) interface language with a right-to-left layout, Arabic-capable fonts, and a complete translation; Arabic is also available as a mail translation target
 
 ### Bug Fixes
 
+- fix: |Frontend| Keep the language menu onscreen in the Arabic interface on desktop and mobile.
 - fix: |Config| Use the default for malformed or non-finite numeric settings (such as an empty string, `12abc`, or `Infinity`) while preserving the integer value of existing numeric strings such as `1e3`.
 
 ### Improvements
+
+- perf: |Mailbox| The main inbox and Simple Mode skip the email count by default. Enable **Show total pages** in Appearance to use the count for pagination.
 
 ## v1.15.0
 

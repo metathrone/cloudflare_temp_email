@@ -7,20 +7,30 @@
   <a href="CHANGELOG.JA.md">日本語</a> |
   <a href="CHANGELOG.ES.md">Español</a> |
   <a href="CHANGELOG.PT-BR.md">Português (Brasil)</a> |
-  <a href="CHANGELOG.DE.md">Deutsch</a>
+  <a href="CHANGELOG.DE.md">Deutsch</a> |
+  <a href="CHANGELOG.AR.md">العربية</a> |
+  <a href="CHANGELOG.ZH-HANT.md">繁體中文</a> |
+  <a href="CHANGELOG.FR.md">Français</a> |
+  <a href="CHANGELOG.RU.md">Русский</a> |
+  <a href="CHANGELOG.IT.md">Italiano</a>
 </p>
 
 ## v1.16.0(main)
 
 ### 新機能
 
+- feat: |i18n| フロントエンド、Worker、Telegram、ドキュメントに繁体字中国語、フランス語、ロシア語、イタリア語を追加。
+- feat: |i18n| Worker のエラーと Telegram の言語選択を多言語化し、アラビア語のドキュメントを追加
 - feat: |フロントエンド| アラビア語（`ar`）のインターフェース言語を追加する。右から左へのレイアウト、アラビア文字に対応したフォント、完全な翻訳を含み、アラビア語はメール翻訳の対象言語としても利用できる。
 
 ### バグ修正
 
+- fix: |フロントエンド| アラビア語の画面で言語メニューが表示領域の外に出る問題を、デスクトップとモバイルの両方で修正しました。
 - fix: |設定| 不正または有限でない数値設定（空文字列、`12abc`、`Infinity` など）には既定値を使います。`1e3` などの数値文字列が表す整数値は従来どおりです。
 
 ### 改善
+
+- perf: |受信トレイ| メインの受信トレイとシンプルモードでは、既定でメールの総数を集計しません。「表示」で「総ページ数を表示」を有効にすると、総数に基づくページ分けを利用できます。
 
 ## v1.15.0
 

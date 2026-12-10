@@ -7,20 +7,30 @@
   <a href="docs/changelog/CHANGELOG.JA.md">日本語</a> |
   <a href="docs/changelog/CHANGELOG.ES.md">Español</a> |
   <a href="docs/changelog/CHANGELOG.PT-BR.md">Português (Brasil)</a> |
-  <a href="docs/changelog/CHANGELOG.DE.md">Deutsch</a>
+  <a href="docs/changelog/CHANGELOG.DE.md">Deutsch</a> |
+  <a href="docs/changelog/CHANGELOG.AR.md">العربية</a> |
+  <a href="docs/changelog/CHANGELOG.ZH-HANT.md">繁體中文</a> |
+  <a href="docs/changelog/CHANGELOG.FR.md">Français</a> |
+  <a href="docs/changelog/CHANGELOG.RU.md">Русский</a> |
+  <a href="docs/changelog/CHANGELOG.IT.md">Italiano</a>
 </p>
 
 ## v1.16.0(main)
 
 ### 新功能
 
+- feat: |i18n| 为前端、Worker、Telegram 和文档加入繁体中文、法语、俄语和意大利语。
+- feat: |i18n| 补齐 Worker 错误提示、Telegram 语言选择和阿拉伯语文档
 - feat: |前端| 新增阿拉伯语（`ar`）界面语言，支持从右到左的布局、阿拉伯文字体和完整翻译；阿拉伯语也可作为邮件翻译的目标语言
 
 ### 问题修复
 
+- fix: |前端| 修复阿拉伯语界面下桌面和移动端的语言菜单弹出到屏幕外的问题。
 - fix: |配置| 数值配置格式错误或不是有限数（例如空字符串、`12abc` 或 `Infinity`）时使用默认值；`1e3` 等原有数字字符串仍按原来的整数值处理。
 
 ### 改进
+
+- perf: |邮箱| 主邮箱和极简模式默认不统计邮件总数，可在「外观」开启「显示总页数」。
 
 ## v1.15.0
 

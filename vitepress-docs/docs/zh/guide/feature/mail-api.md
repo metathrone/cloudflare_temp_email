@@ -21,6 +21,8 @@ Telegram 继续使用独立的永久内部绑定 token。仅对验证 Telegram �
 这是一个 `python` 的例子，使用 `requests` 库查看邮件。
 
 ```python
+import requests
+
 limit = 10
 offset = 0
 res = requests.get(
@@ -35,12 +37,16 @@ res = requests.get(
 
 **注意**：`/api/mails` 按设计返回的是原始 RFC822 数据（如 `source`/`raw`），不保证直接包含 `subject`、`text`、`html` 等已解析字段。若要直接读取正文，请在客户端侧解析 `raw`（例如 `mail-parser-wasm`、`postal-mime`）。
 
+轮询收件箱时可请求 `GET /api/mails?limit=20&offset=0&pagination=simple`。响应包含 `results` 和布尔值 `hasMore`，表示是否还有下一页。此模式跳过总数统计，最多返回 `limit` 封邮件。省略 `pagination` 时沿用原有的 `count` 字段。
+
+[网页收件箱的分页设置](./mailbox#appearance-and-reading-layout)
+
 ## 邮件摘要或翻译
 
 使用邮箱 JWT 调用下列接口。通过 `GET /api/settings` 的 `enableMailProcessing` 确认可用性，`enableMailProcessingReadFromServer` 表示取信模式。默认传 JSON `{ "subject": "...", "text": "..." }`；Worker 校验邮件归属，不读取或解析原信。
 
 - `POST /api/mails/:mail_id/summarize`：返回 `{ "text": "..." }`。
-- `POST /api/mails/:mail_id/translate`：返回 `{ "subject": "...", "text": "..." }`。可传 `targetLanguage`（`zh`、`en`、`es`、`pt-BR`、`ja`、`de` 或 `ar`），不传则跟随 `x-lang`。
+- `POST /api/mails/:mail_id/translate`：返回 `{ "subject": "...", "text": "..." }`。可传 `targetLanguage`（`zh`、`zh-Hant`、`en`、`es`、`pt-BR`、`ja`、`de`、`ar`、`fr`、`ru`、`it`），不传则跟随 `x-lang`。
 
 客户端提供正文时，可以传 `html` 代替 `text` 来翻译 HTML。启用后端读取时，摘要传 `{}`，翻译传 `{ "format": "html" }`（只翻译纯文本部分则用 `"text"`）；Worker 读取已存储的原信，忽略客户端提供的标题和正文。客户端按实际响应读取 `html` 或 `text` 字段；请求 HTML 但原信没有 HTML 部分时，会回退返回 `text`。浏览器沿用邮件的安全过滤，不比对译文与原文的排版或链接。点击「查看原文」即可切回。
 
