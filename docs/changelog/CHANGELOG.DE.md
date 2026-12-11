@@ -27,10 +27,12 @@
 
 - fix: |Frontend| Das Sprachmenü der arabischen Oberfläche bleibt auf Desktop- und Mobilgeräten im sichtbaren Bereich.
 - fix: |Konfiguration| Bei ungültigen oder nicht endlichen Zahlenwerten (etwa einer leeren Zeichenfolge, `12abc` oder `Infinity`) wird der Standardwert verwendet. Numerische Zeichenfolgen wie `1e3` behalten ihren bisherigen Ganzzahlwert.
+- fix: |Telegram| Telegram-E-Mail-Benachrichtigungen weiterhin an andere Empfänger senden, wenn der Versand an einen Chat fehlschlägt.
 
 ### Verbesserungen
 
 - perf: |Postfach| Der Hauptposteingang und der einfache Modus zählen E-Mails standardmäßig nicht. Unter „Darstellung“ lässt sich „Gesamtzahl der Seiten anzeigen“ einschalten.
+- docs: |Docs| Einen kopierbaren Prompt für die Bereitstellung mit einem KI-Agenten in README und Schnellstart ergänzen.
 
 ## v1.15.0
 

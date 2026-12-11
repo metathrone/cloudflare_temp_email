@@ -27,10 +27,12 @@
 
 - fix: |Frontend| Manter o menu de idiomas da interface em árabe dentro da tela em computadores e celulares.
 - fix: |Configuração| Usa o valor padrão para configurações numéricas inválidas ou não finitas (como uma string vazia, `12abc` ou `Infinity`), mantendo o valor inteiro anterior de strings numéricas como `1e3`.
+- fix: |Telegram| Continuar enviando notificações de e-mail pelo Telegram aos outros destinatários quando o envio para um chat falha.
 
 ### Melhorias
 
 - perf: |Caixa de entrada| A caixa de entrada principal e o modo simples não contam os e-mails por padrão. Ative “Mostrar o total de páginas” em Aparência para usar o total na paginação.
+- docs: |Docs| Adicionar ao README e ao guia de início rápido uma instrução copiável para implantar com um agente de IA.
 
 ## v1.15.0
 

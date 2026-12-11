@@ -27,10 +27,12 @@
 
 - fix: |Frontière| Gardez le menu langue à l'écran dans l'interface arabe sur le bureau et mobile.
 - fix: |Config| Utilisez la valeur par défaut pour les paramètres numériques malformés ou non finis (comme une chaîne vide, `12abc` , ou `Infinity` ) tout en préservant la valeur entière des chaînes numériques existantes telles que `1e3` .
+- fix: |Telegram| Continuer à envoyer les notifications de courrier via Telegram aux autres destinataires en cas d’échec de l’envoi à une discussion.
 
 ### Améliorations
 
 - perf: |Boîte de réception| La boîte principale et le mode simple ne comptent pas les messages par défaut. Activez « Afficher le nombre total de pages » dans Apparence pour utiliser le total pour la pagination.
+- docs: |Docs| Ajouter une consigne de déploiement avec un agent IA à copier depuis le README et le guide de démarrage rapide.
 
 ## v1.15.0
 

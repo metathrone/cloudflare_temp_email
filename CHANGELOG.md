@@ -27,10 +27,12 @@
 
 - fix: |Frontend| Keep the language menu onscreen in the Arabic interface on desktop and mobile.
 - fix: |Config| Use the default for malformed or non-finite numeric settings (such as an empty string, `12abc`, or `Infinity`) while preserving the integer value of existing numeric strings such as `1e3`.
+- fix: |Telegram| Continue sending Telegram mail notifications to other recipients when delivery to one chat fails.
 
 ### Improvements
 
 - perf: |Mailbox| The main inbox and Simple Mode skip the email count by default. Enable **Show total pages** in Appearance to use the count for pagination.
+- docs: |Docs| Add a copyable AI agent deployment prompt to the README and Quick Start.
 
 ## v1.15.0
 
