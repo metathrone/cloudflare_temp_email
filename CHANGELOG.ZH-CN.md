@@ -19,12 +19,15 @@
 
 ### 新功能
 
+- feat: |Webhook| 改进 Bark 模板：改用 POST `/push`，`device_key` 放在 JSON 请求体而非 URL 中；默认不再包含邮件正文，已保存的 Webhook 配置不受影响。
 - feat: |i18n| 为前端、Worker、Telegram 和文档加入繁体中文、法语、俄语和意大利语。
 - feat: |i18n| 补齐 Worker 错误提示、Telegram 语言选择和阿拉伯语文档
 - feat: |前端| 新增阿拉伯语（`ar`）界面语言，支持从右到左的布局、阿拉伯文字体和完整翻译；阿拉伯语也可作为邮件翻译的目标语言
 
 ### 问题修复
 
+- fix: |邮箱| 仅需开启 `ENABLE_CUSTOM_MAIL_PROCESSING` 即可使用自定义模型代理，无需修改 Worker 路由配置。
+- fix: |Webhook| 阻止通过用户配置的 Webhook URL 进行 SSRF：启用、测试和发送时只接受不含内嵌凭据的公网 http/https URL，不再跟随重定向（依赖跳转的 URL 请改成最终地址），已关闭的旧 Webhook 仍可保存关闭，单个发送失败不再阻止其他 Webhook。
 - fix: |前端| 修复阿拉伯语界面下桌面和移动端的语言菜单弹出到屏幕外的问题。
 - fix: |配置| 数值配置格式错误或不是有限数（例如空字符串、`12abc` 或 `Infinity`）时使用默认值；`1e3` 等原有数字字符串仍按原来的整数值处理。
 - fix: |Telegram| 单个聊天推送失败时，仍向其他目标发送 Telegram 邮件通知。

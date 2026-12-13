@@ -19,12 +19,15 @@
 
 ### Fonctionnalités
 
+- feat: |Webhook| Améliorer le modèle Bark pour utiliser POST `/push` avec `device_key` dans le corps JSON plutôt que dans l'URL ; le contenu du courrier n'est plus inclus par défaut et les configurations Webhook enregistrées restent inchangées.
 - feat: |i18n| Ajouter le chinois traditionnel, le français, le russe et l’italien à l’interface, au Worker, à Telegram et à la documentation.
 - feat: |i18n| Ajouter les erreurs Worker localisées, la sélection de langues Telegram et la documentation en arabe
 - feat: |Frontière| Ajouter une langue d'interface arabe ( `ar` ) avec une mise en page de droite à gauche, des polices compatibles avec l'arabe et une traduction complète; l'arabe est également disponible comme cible de traduction par courrier
 
 ### Corrections des bugs
 
+- fix: |Boîte aux lettres| Le proxy pour les modèles personnalisés ne nécessite que `ENABLE_CUSTOM_MAIL_PROCESSING`, sans modifier le routage du Worker.
+- fix: |Webhook| Bloquer le SSRF via les URL de webhook configurées par l'utilisateur : lors de l'activation, du test et de la livraison, seules les URL http/https publiques sans identifiants intégrés sont acceptées, les redirections ne sont plus suivies (remplacez les URL qui redirigent par la destination finale), un ancien webhook désactivé peut toujours être éteint, et un échec de livraison ne supprime plus les autres.
 - fix: |Frontière| Gardez le menu langue à l'écran dans l'interface arabe sur le bureau et mobile.
 - fix: |Config| Utilisez la valeur par défaut pour les paramètres numériques malformés ou non finis (comme une chaîne vide, `12abc` , ou `Infinity` ) tout en préservant la valeur entière des chaînes numériques existantes telles que `1e3` .
 - fix: |Telegram| Continuer à envoyer les notifications de courrier via Telegram aux autres destinataires en cas d’échec de l’envoi à une discussion.

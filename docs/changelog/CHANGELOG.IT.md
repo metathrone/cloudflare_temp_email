@@ -19,12 +19,15 @@
 
 ### Funzionalità
 
+- feat: |Webhook| Migliorare il modello Bark per usare POST `/push` con `device_key` nel corpo JSON invece che nell'URL; il contenuto della mail non è più incluso per impostazione predefinita e le configurazioni Webhook salvate restano invariate.
 - feat: |i18n| Aggiungere cinese tradizionale, francese, russo e italiano all’interfaccia, al Worker, a Telegram e alla documentazione.
 - feat: |i18n| Aggiungi errori Worker localizzati, selezione della lingua Telegram e documentazione araba
 - feat: |Fronte| Aggiungi un linguaggio di interfaccia arabo ( `ar` ) con un layout di destra a sinistra, caratteri arabi-capable e una traduzione completa; l'arabo è disponibile anche come destinazione di traduzione per posta
 
 ### Correzioni di bug
 
+- fix: |Mailbox| Per usare il proxy con modelli personalizzati basta attivare `ENABLE_CUSTOM_MAIL_PROCESSING`, senza modificare le regole di instradamento del Worker.
+- fix: |Webhook| Bloccare SSRF tramite URL webhook configurati dall'utente: all'attivazione, al test e alla consegna sono accettati solo URL http/https pubblici senza credenziali incorporate, i reindirizzamenti non vengono più seguiti (sostituire gli URL che reindirizzano con la destinazione finale), un vecchio webhook disattivato può ancora essere spento e una consegna fallita non sopprime più le altre.
 - fix: |Fronte| Tenere il menu di lingua sullo schermo nell'interfaccia araba sul desktop e sul mobile.
 - fix: |Configurazione| Utilizzare l'impostazione predefinita per le impostazioni numeriche malformate o non-finite (come una stringa vuota, `12abc` , o `Infinity` ) preservando al contempo il valore intero delle stringhe numeriche esistenti come `1e3` .
 - fix: |Telegram| Continuare a inviare le notifiche delle email su Telegram agli altri destinatari se l’invio a una chat non riesce.

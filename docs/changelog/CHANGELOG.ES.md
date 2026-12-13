@@ -19,12 +19,15 @@
 
 ### Novedades
 
+- feat: |Webhook| Mejorar la plantilla de Bark para usar POST `/push` con `device_key` en el cuerpo JSON en lugar de la URL; el contenido del correo ya no se incluye por defecto y las configuraciones de Webhook guardadas no cambian.
 - feat: |i18n| Añadir chino tradicional, francés, ruso e italiano a la interfaz, Worker, Telegram y la documentación.
 - feat: |i18n| Localizar los errores de Worker y la selección de idioma de Telegram, y añadir la documentación en árabe
 - feat: |Frontend| Añadir un idioma de interfaz en árabe (`ar`) con diseño de derecha a izquierda, fuentes compatibles con el árabe y una traducción completa; el árabe también está disponible como idioma de destino para la traducción de correos.
 
 ### Correcciones de errores
 
+- fix: |Buzón| Basta con activar `ENABLE_CUSTOM_MAIL_PROCESSING` para usar el proxy con modelos personalizados, sin cambiar las rutas del Worker.
+- fix: |Webhook| Bloquear SSRF mediante URL de webhook configuradas por el usuario: al activar, probar y entregar solo se aceptan URL http/https públicas sin credenciales incrustadas, ya no se siguen redirecciones (sustituya las URL que redirigen por el destino final), un webhook antiguo desactivado aún puede apagarse y una entrega fallida ya no suprime las demás.
 - fix: |Frontend| Mantener visible el menú de idioma de la interfaz en árabe tanto en ordenadores como en móviles.
 - fix: |Configuración| Se usa el valor predeterminado para ajustes numéricos no válidos o no finitos (como una cadena vacía, `12abc` o `Infinity`), y se conserva el valor entero anterior de cadenas numéricas como `1e3`.
 - fix: |Telegram| Seguir enviando notificaciones de correo por Telegram a los demás destinatarios cuando falla el envío a un chat.
