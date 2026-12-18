@@ -19,6 +19,7 @@
 
 ### Novedades
 
+- feat: |i18n| Añadir vietnamita (`vi`) a la interfaz, los mensajes del Worker, Telegram y los resúmenes y traducciones de correos con IA.
 - feat: |Frontend| Añadir el frontend miuix_frontend.
 - feat: |Administración| Configura el número de letras aleatorias y un prefijo personalizado al crear uno o varios buzones.
 - feat: |Webhook| Mejorar la plantilla de Bark para usar POST `/push` con `device_key` en el cuerpo JSON en lugar de la URL; el contenido del correo ya no se incluye por defecto y las configuraciones de Webhook guardadas no cambian.
@@ -28,6 +29,7 @@
 
 ### Correcciones de errores
 
+- fix: |Frontend| Eliminar los espacios y saltos de línea al principio y al final de la credencial antes de iniciar sesión en el buzón.
 - fix: |Buzón| Los buzones de la lista de permitidos pueden usar un modelo personalizado en lugar del modelo predeterminado del sitio.
 - fix: |Buzón| Basta con activar `ENABLE_CUSTOM_MAIL_PROCESSING` para usar el proxy con modelos personalizados, sin cambiar las rutas del Worker.
 - fix: |Webhook| Bloquear SSRF mediante URL de webhook configuradas por el usuario: al activar, probar y entregar solo se aceptan URL http/https públicas sin credenciales incrustadas, ya no se siguen redirecciones (sustituya las URL que redirigen por el destino final), un webhook antiguo desactivado aún puede apagarse y una entrega fallida ya no suprime las demás.

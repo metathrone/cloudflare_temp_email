@@ -19,6 +19,7 @@
 
 ### 新功能
 
+- feat: |i18n| 前端介面、Worker 訊息、Telegram 及 AI 郵件摘要與翻譯支援越南語（`vi`）。
 - feat: |前端| 加入 miuix_frontend 前端。
 - feat: |管理後台| 單個和批次建立信箱時均可設定隨機名稱長度和自訂前綴。
 - feat: |Webhook| 改進 Bark 模板：改用 POST `/push`，`device_key` 放在 JSON 請求體而非 URL 中；預設不再包含郵件正文，已儲存的 Webhook 設定不受影響。
@@ -28,6 +29,7 @@
 
 ### 問題修復
 
+- fix: |前端| 登入郵箱時自動移除憑證開頭和結尾的空格與換行符號。
 - fix: |郵箱| 白名單內的郵箱預設使用站點模型，也可設定自己的模型。
 - fix: |郵箱| 只需啟用 `ENABLE_CUSTOM_MAIL_PROCESSING` 即可使用自訂模型代理，無需修改 Worker 路由設定。
 - fix: |Webhook| 阻止透過使用者設定的 Webhook URL 進行 SSRF：啟用、測試和發送時只接受不含內嵌憑據的公網 http/https URL，不再跟隨重新導向（依賴跳轉的 URL 請改成最終位址），已關閉的舊 Webhook 仍可儲存關閉，單一發送失敗不再阻止其他 Webhook。

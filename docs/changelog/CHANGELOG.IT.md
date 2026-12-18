@@ -19,6 +19,7 @@
 
 ### Funzionalità
 
+- feat: |i18n| Aggiungere il vietnamita (`vi`) all’interfaccia, ai messaggi del Worker, a Telegram e ai riepiloghi e alle traduzioni delle email con IA.
 - feat: |Frontend| Aggiungere il frontend miuix_frontend.
 - feat: |Amministrazione| Imposta la lunghezza del nome casuale e un prefisso personalizzato nella creazione singola o in blocco delle caselle.
 - feat: |Webhook| Migliorare il modello Bark per usare POST `/push` con `device_key` nel corpo JSON invece che nell'URL; il contenuto della mail non è più incluso per impostazione predefinita e le configurazioni Webhook salvate restano invariate.
@@ -28,6 +29,7 @@
 
 ### Correzioni di bug
 
+- fix: |Frontend| Rimuovere gli spazi e gli a capo iniziali e finali dal token prima di accedere alla casella di posta.
 - fix: |Mailbox| Le caselle autorizzate possono usare un modello personalizzato al posto del modello predefinito del sito.
 - fix: |Mailbox| Per usare il proxy con modelli personalizzati basta attivare `ENABLE_CUSTOM_MAIL_PROCESSING`, senza modificare le regole di instradamento del Worker.
 - fix: |Webhook| Bloccare SSRF tramite URL webhook configurati dall'utente: all'attivazione, al test e alla consegna sono accettati solo URL http/https pubblici senza credenziali incorporate, i reindirizzamenti non vengono più seguiti (sostituire gli URL che reindirizzano con la destinazione finale), un vecchio webhook disattivato può ancora essere spento e una consegna fallita non sopprime più le altre.
