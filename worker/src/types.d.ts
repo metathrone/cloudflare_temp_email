@@ -106,6 +106,7 @@ type Bindings = {
     // SMTP config
     SMTP_CONFIG: string | object | undefined
     SEND_MAIL_DOMAINS: string | string[] | undefined
+    SEND_MAIL_FALLBACK_PROVIDERS?: string
 
     // telegram config
     TELEGRAM_BOT_TOKEN: string
@@ -123,6 +124,13 @@ type Bindings = {
     ENABLE_AI_EMAIL_EXTRACT: string | boolean | undefined
     AI_EXTRACT_MODE: string | undefined
     AI_EXTRACT_MODEL: string | undefined
+
+    ENABLE_AI_SEND_REVIEW?: string | boolean
+    AI_SEND_REVIEW_PROVIDER?: string
+    AI_SEND_REVIEW_MODEL?: string
+    AI_SEND_REVIEW_BASE_URL?: string
+    AI_SEND_REVIEW_API_KEY?: string
+    AI_SEND_REVIEW_PROMPT?: string
 
     ENABLE_MAIL_PROCESSING?: string | boolean
     ENABLE_CUSTOM_MAIL_PROCESSING?: string | boolean
