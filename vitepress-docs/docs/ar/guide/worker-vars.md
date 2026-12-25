@@ -20,6 +20,10 @@
 | `ENABLE_USER_CREATE_EMAIL` | النص/الرمز JSON   | لا       | ما إذا كان يسمح للمستعملين بإنشاء صناديق بريدية                             | `false`              | `true` |
 | `ENABLE_USER_DELETE_EMAIL` | النص/الرمز JSON   | لا       | ما إذا كان يسمح للمستعملين بحذف البريد الإلكتروني                                | `false`              | `true` |
 | `ENABLE_MAIL_READ_STATUS`  | النص/الرمز JSON   | لا       | يمكن قراءة/غير قراءة البريد، رفع مستوى شيمة قاعدة البيانات قبل تمكينها | `false` | `true` |
+| `ENABLE_WEB_PUSH` | Text/JSON | لا | [إشعارات البريد الجديد](./feature/mailbox#web-push) · D1 `v0.0.13` | `false` | `true` |
+| `VAPID_PUBLIC_KEY` | Text | لا | Web Push · المفتاح العام | — | Base64url |
+| `VAPID_PRIVATE_KEY` | Secret | لا | Web Push · المفتاح الخاص | — | Base64url |
+| `VAPID_SUBJECT` | Text | لا | Web Push · جهة الاتصال | — | `mailto:admin@example.com` |
 | `ENABLE_MAIL_PROCESSING`   | النص/الرمز JSON   | لا       | يمكن الحصول على ملخصات وترجمة حسب الطلب عن طريق [خدمة الموقع AI](./feature/ai-extract#mail-processing)مستقلة عن الاستخراج التلقائي | `false` | `true` |
 | `ENABLE_CUSTOM_MAIL_PROCESSING` | النص/الرمز JSON | لا | السماح لجميع صناديق البريد باستخدام [نماذج مخصصة في المتصفح](./feature/ai-extract#custom-mail-models) | `false` | `true` |
 | `ENABLE_MAIL_PROCESSING_READ_FROM_SERVER` | النص/الرمز JSON | لا | قراءة ونسخ البريد الإلكتروني المخزن للملخصات والترجمة بدلا من قبول المحتوى المقدم من المصفوفين | `false` | `true` |
@@ -73,6 +77,7 @@
 | `DOMAIN_LABELS`                       | JSON      | لا       | بالنسبة للمجالات الصينية، استخدام DOMAIN_LABELS لعرض الأسماء المحلية                                                                                                                                                 | `[]`; original names | `["中文.awsl.uk", "dreamhunter2333.xyz"]` |
 | `ENABLE_AUTO_REPLY`                   | النص/الرمز JSON | لا       | السماح بالردود التلقائية على البريد الإلكتروني.`source_prefix`دعم ثلاثة طرق: فارغة لمطابقة جميع المرسلين، `startsWith` تطابق أو `/regex/` Syntax for regex matching (e.g. `/@example\.com$/`) | `false` | `true` |
 | `DEFAULT_SEND_BALANCE`                | العدد/الفئة الفنية | لا     | :: الرصيد غير المباشر للإرسال بالبريد الإلكتروني: عندما يكون أكبر من الرقم `0`، يتم بدء تشغيله آليا عندما يفتح المستخدمون الصفحة أو يرسلون البريد لأول مرة                                                                   | `0`                  | `1`                                       |
+| `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE` | النص/الرمز JSON | لا | منح رصيد الإرسال الافتراضي فقط للصناديق المرتبطة بحسابات مسجلة. | `false` | `true` |
 | `ENABLE_ADDRESS_PASSWORD`             | النص/الرمز JSON | لا       | دعم كلمة المرور المتاح؛ تولد كلمات السر للعناوين الجديدة ويمكن استخدامها في قطع الأشجار والتعديل                                                                                            | `false`              | `true`                                    |
 | `ADDRESS_PASSWORD_LOGIN_ONLY`         | النص/الرمز JSON | لا       | فعالة فقط `ENABLE_ADDRESS_PASSWORD=true`- لا يظهر سوى لوجستي كلمة السر والمسائل المتجددة في صندوق البريد المشترك الذي يدوم 30 يوما عند إنشاءه، وقطعه، وإمكانية الوصول إليه المأذون بها. API ولا يزال الوصول متوافقاً. [الدورات البريدية](./feature/mail-api#mailbox-password-jwt-validation-and-renewal) | `false` | `true` |
 | `ENABLE_AGENT_EMAIL_INFO`             | النص/الرمز JSON | لا       | أظهر للعميلة معلومات دخول في المقدمة "توثيق العضلات" JWTالبريد الإلكتروني: APIs, skills link)                                                                           | `false`              | `true`                                    |

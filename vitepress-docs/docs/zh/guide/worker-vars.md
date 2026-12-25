@@ -20,6 +20,10 @@
 | `ENABLE_USER_CREATE_EMAIL` | 文本/JSON   | 否       | 是否允许用户创建邮箱                       | `false`         | `true` |
 | `ENABLE_USER_DELETE_EMAIL` | 文本/JSON   | 否       | 是否允许用户删除邮件                       | `false`         | `true` |
 | `ENABLE_MAIL_READ_STATUS`  | 文本/JSON   | 否       | 启用邮件已读/未读状态。启用前需要升级数据库 Schema | `false` | `true` |
+| `ENABLE_WEB_PUSH` | Text/JSON | 否 | [新邮件通知](./feature/mailbox#web-push) · D1 `v0.0.13` | `false` | `true` |
+| `VAPID_PUBLIC_KEY` | Text | 否 | Web Push · 公钥 | — | Base64url |
+| `VAPID_PRIVATE_KEY` | Secret | 否 | Web Push · 私钥 | — | Base64url |
+| `VAPID_SUBJECT` | Text | 否 | Web Push · 联系地址 | — | `mailto:admin@example.com` |
 | `ENABLE_MAIL_PROCESSING`   | 文本/JSON   | 否       | 启用[站点 AI 服务](./feature/ai-extract#mail-processing)提供的按需摘要和翻译，不影响自动提取 | `false` | `true` |
 | `ENABLE_CUSTOM_MAIL_PROCESSING` | 文本/JSON | 否 | 允许所有邮箱在[浏览器中配置模型](./feature/ai-extract#custom-mail-models) | `false` | `true` |
 | `ENABLE_MAIL_PROCESSING_READ_FROM_SERVER` | 文本/JSON | 否 | 摘要和翻译时由 Worker 读取并解析原信，不使用浏览器上传的内容 | `false` | `true` |
@@ -73,6 +77,7 @@
 | `DOMAIN_LABELS`                       | JSON      | 否       | 对于中文域名，可以使用 DOMAIN_LABELS 显示域名的中文展示名称                                                                       | `[]`，显示原域名 | `["中文.awsl.uk", "dreamhunter2333.xyz"]` |
 | `ENABLE_AUTO_REPLY`                   | 文本/JSON | 否       | 允许自动回复邮件。发件人过滤（`source_prefix`）支持三种模式：留空匹配所有发件人、填写前缀进行 `startsWith` 匹配、使用 `/regex/` 语法进行正则匹配（如 `/@example\.com$/`） | `false` | `true` |
 | `DEFAULT_SEND_BALANCE`                | 数字/文本 | 否       | 默认发送邮件余额；当值大于 `0` 时，用户打开前端设置页或首次发送邮件时会自动初始化该额度                                            | `0`             | `1`                                       |
+| `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE` | 文本/JSON | 否 | 仅向已绑定注册账号的邮箱发放默认发件额度。 | `false` | `true` |
 | `ENABLE_ADDRESS_PASSWORD`             | 文本/JSON | 否       | 启用邮箱地址密码功能，启用后创建新地址时会自动生成密码，并支持密码登录和修改                                                      | `false`         | `true`                                    |
 | `ADDRESS_PASSWORD_LOGIN_ONLY`         | 文本/JSON | 否       | 仅在 `ENABLE_ADDRESS_PASSWORD=true` 时生效；登录页仅显示密码登录，各创建、登录及授权入口签发可续期的 30 天邮箱 JWT。旧凭据、登录链接和 API 访问仍兼容。见[邮箱会话](./feature/mail-api#邮箱密码登录-jwt-的鉴权与续期) | `false` | `true` |
 | `ENABLE_AGENT_EMAIL_INFO`             | 文本/JSON | 否       | 是否在前端“地址凭证与连接方式”弹窗中展示 AI Agent 接入信息（Address JWT、parsed-mail API、skill 链接）                             | `false`         | `true`                                    |

@@ -30,6 +30,8 @@ Cada solicitação `/api/send_mail` corresponde a canais em ordem; **o primeiro 
 > [!NOTE]
 > Defina o segredo `SEND_MAIL_FALLBACK_PROVIDERS` do Worker como um array JSON ordenado, por exemplo `[{"provider":"resend","resendToken":"re_..."},{"provider":"smtp","smtpConfig":{"example.com":{"host":"smtp.example.com","port":465,"secure":true,"authType":["plain","login"],"credentials":{"username":"...","password":"..."}}}}]`. Cada entrada usa um token próprio do Resend ou a configuração SMTP por domínio no formato de `SMTP_CONFIG`. Se o envio falhar, a próxima opção será tentada até que uma tenha sucesso. Se o tempo de resposta expirar após o aceite, a entrega poderá ser duplicada. Envios de reserva bem-sucedidos seguem as regras normais de débito do saldo.
 >
+> Adicione `"domains":["example.com"]` a uma entrada de contingência do Resend para exigir uma correspondência exata do domínio do remetente, ignorando diferenças entre maiúsculas e minúsculas e espaços no início e no fim. Sem `domains`, todos os domínios são aceitos. Com `[]`, a entrada é ignorada.
+>
 > Nas configurações de usuário da administração, mantenha o remetente principal e adicione os endereços em ordem em **Remetentes de verificação de reserva**. Use um domínio de envio configurado para cada endereço. Todas as tentativas usam o mesmo código de verificação. Quem tiver acesso à pasta de enviados da conta usada poderá ler o código. Os e-mails de verificação do sistema contam para o limite global sem descontar saldo do endereço remetente.
 
 ## Usando o binding `send_email` da Cloudflare (Recomendado) {#using-the-cloudflare-send-email-binding-recommended}
@@ -189,6 +191,10 @@ O pedido afeta apenas o endereço selecionado naquela hora. Após mudar para out
 
 Um endereço de e-mail precisa de seu próprio saldo de envio para enviar e-mails. O mecanismo de saldo funciona da seguinte forma:
 
+D1 `v0.0.14` · `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE = true` · `DEFAULT_SEND_BALANCE = 5`
+
+Com essa configuração, uma caixa vinculada recebe 5 créditos uma única vez se não houver registro de permissão de envio. Solicitações pendentes também impedem a concessão. Créditos automáticos constam como revisados e solicitações manuais ficam pendentes. Ao excluir a caixa, o registro existente é mantido como revogado, o envio é desativado e o saldo é zerado. Ao recriar a caixa, é possível solicitar nova análise com saldo zero. Só a exclusão do registro por um administrador restabelece o direito aos créditos iniciais.
+
 1. **Auto-inicializa Quota Padrão**: Quando `DEFAULT_SEND_BALANCE > 0`, o sistema inicializa automaticamente a quota padrão quando o usuário abre a página de envio ou chama a API send-mail pela primeira vez.
 2. **Solicitação de Manual**: Se `DEFAULT_SEND_BALANCE = 0`, altere para o endereço de e-mail de destino no frontend e clique em **Request Access** para criar um registro de acesso pendente para o endereço atual.
 3. **Envio Ilimitado**: Os métodos a seguir podem contornar os verificações de saldo:
@@ -196,7 +202,7 @@ Um endereço de e-mail precisa de seu próprio saldo de envio para enviar e-mail
    - Configure a variável de ambiente `NO_LIMIT_SEND_ROLE` para especificar os papéis que podem enviar sem limites
 
 > [!NOTE]
-> `DEFAULT_SEND_BALANCE` apenas insere uma quota inicial para endereços que ainda não têm uma linha `address_sender` (`ON CONFLICT DO NOTHING`); as linhas existentes — incluindo aquelas desativadas pelo administrador ou editadas por ele — nunca são modificadas pelo caminho de execução. Para restaurar um endereço que foi desativado anteriormente ou já existente, é necessário usar o console administrativo (habilitar + definir saldo).
+> O código adiciona créditos à caixa de destino. Uma caixa elegível sem registro recebe primeiro os créditos iniciais. Se a exclusão revogou um registro existente, após a recriação apenas os créditos resgatados são ativados. Somente um administrador pode reativar uma caixa desativada manualmente.
 >
 > O envio direto pelo canal de compatibilidade conta para os limites sem consumir saldo. Para remetentes sujeitos à verificação de saldo, envios bem-sucedidos pelos níveis 2 a 4 ou por um canal de reserva consomem saldo.
 >

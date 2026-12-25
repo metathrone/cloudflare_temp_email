@@ -30,6 +30,8 @@ Chaque `/api/send_mail` demander des canaux de correspondance en ordre; **le pre
 > [!NOTE]
 > Renseignez dans le secret Worker `SEND_MAIL_FALLBACK_PROVIDERS` un tableau JSON ordonné, par exemple `[{"provider":"resend","resendToken":"re_..."},{"provider":"smtp","smtpConfig":{"example.com":{"host":"smtp.example.com","port":465,"secure":true,"authType":["plain","login"],"credentials":{"username":"...","password":"..."}}}}]`. Chaque entrée contient son propre jeton Resend ou une configuration SMTP par domaine au format `SMTP_CONFIG`. En cas d’échec, les entrées suivantes sont essayées dans l’ordre jusqu’au premier succès. Un délai de réponse dépassé après acceptation peut entraîner un double envoi. Les envois de secours réussis suivent les règles habituelles de débit du solde.
 >
+> Ajoutez `"domains":["example.com"]` à une entrée Resend de secours pour exiger une correspondance exacte du domaine de l’expéditeur, sans tenir compte de la casse ni des espaces en début et fin de chaîne. Sans `domains`, tous les domaines sont acceptés. Avec `[]`, cette entrée est ignorée.
+>
 > Dans les paramètres utilisateur de l’administration, conservez l’expéditeur principal et ajoutez les adresses de secours dans l’ordre sous **Expéditeurs de vérification de secours**. Utilisez un domaine d’envoi configuré pour chaque adresse. Chaque tentative utilise le même code de vérification. Toute personne ayant accès aux messages envoyés de la boîte utilisée peut lire le code. Les e-mails de vérification du système comptent dans le quota global sans débiter le solde de l’adresse d’envoi.
 
 ## Utilisation de la liaison Cloudflare `send_email` (Recommandé) {#using-the-cloudflare-send-email-binding-recommended}
@@ -189,6 +191,10 @@ La requête n'affecte que l'adresse sélectionnée à ce moment-là. Après avoi
 
 Une adresse e-mail a besoin de son propre solde d'envoi pour envoyer des emails. Le mécanisme d'équilibre fonctionne comme suit:
 
+D1 `v0.0.14` · `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE = true` · `DEFAULT_SEND_BALANCE = 5`
+
+Avec ces paramètres, une boîte associée reçoit 5 crédits une seule fois si elle ne possède aucune fiche d’autorisation d’envoi. Une demande en attente bloque aussi cette attribution. Les attributions automatiques sont validées et les demandes manuelles restent en attente. Supprimer la boîte conserve la fiche existante comme révoquée, désactive l’envoi et remet le solde à zéro. Une boîte recréée peut demander une nouvelle validation avec un solde nul. Seule la suppression de la fiche par un administrateur rétablit le droit aux crédits initiaux.
+
 1. **Auto-initialisation du quota par défaut**: Quand `DEFAULT_SEND_BALANCE > 0`, le système initialise automatiquement le quota par défaut lorsque l'utilisateur ouvre la page d'envoi ou appelle le send-mail API pour la première fois
 2. **Demande manuelle**: Si `DEFAULT_SEND_BALANCE = 0`, passer à l'adresse e-mail cible dans la façade et cliquer **Demander l'accès** pour créer un enregistrement en attente d'accès à l'adresse actuelle
 3. **Envoi illimité**: Les méthodes suivantes peuvent contourner les contrôles de balance :
@@ -196,7 +202,7 @@ Une adresse e-mail a besoin de son propre solde d'envoi pour envoyer des emails.
    - Configurer la variable d'environnement `NO_LIMIT_SEND_ROLE` pour spécifier les rôles qui peuvent être envoyés sans limites
 
 > [!NOTE]
-> `DEFAULT_SEND_BALANCE` insère seulement un quota initial pour les adresses qui n'ont pas encore de ligne `address_sender` ( `ON CONFLICT DO NOTHING` ); les lignes existantes, y compris celles qui sont désactivées ou corrigées par admin, ne sont jamais modifiées par le chemin d'exécution. La restauration d'une adresse précédemment désactivée ou préexistante doit passer par la console d'administration (enable + set balance).
+> Le code ajoute des crédits à la boîte cible. Une boîte admissible sans fiche reçoit d’abord les crédits initiaux. Si la suppression a révoqué une fiche existante, seuls les crédits échangés sont activés après recréation. Seul un administrateur peut lever une suspension administrative.
 >
 > Un envoi direct réussi en mode de compatibilité compte dans les limites d’envoi sans débiter le solde. Pour les expéditeurs soumis au contrôle du solde, les envois réussis via les niveaux 2 à 4 ou un canal de secours sont débités.
 >

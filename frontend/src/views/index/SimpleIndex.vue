@@ -1,5 +1,5 @@
-<script setup>
-import { ref, onMounted, computed, watch, onBeforeUnmount } from 'vue'
+<script setup lang="ts">
+import { ref, onMounted, computed, watch, onBeforeUnmount, type ComponentPublicInstance } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
 import { useMessage } from 'naive-ui'
 import {
@@ -12,10 +12,11 @@ import {
 } from '@vicons/material'
 
 import { useGlobalState } from '../../store'
-import { api } from '../../api'
+import { api, UnauthorizedError } from '../../api'
 import Login from '../common/Login.vue'
 import AccountSettings from './AccountSettings.vue'
-import { processItem } from '../../utils/email-parser'
+import { processItem, type MailItem } from '../../utils/email-parser'
+import type { MailTranslationState } from '../../components/mail-ai-processing/useMailProcessing'
 import MailContentRenderer from '../../components/MailContentRenderer.vue'
 import AddressSelect from '../../components/AddressSelect.vue'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
@@ -23,18 +24,29 @@ import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
 const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading, inboxShowTotal } = useGlobalState()
 const message = useMessage()
 
+interface MailsResponse {
+    results: MailItem[]
+    count?: number
+    hasMore?: boolean
+}
+
+interface PageRequest {
+    page: number
+}
+
 // 邮件数据
 const currentPage = ref(1)
 const totalCount = ref(0)
-const hasMore = ref()
-let requestedPage = null
-const currentMail = ref(null)
-const mailTranslation = ref(null)
+const hasMore = ref<boolean | undefined>()
+let requestedPage: PageRequest | null = null
+const currentMail = ref<MailItem | null>(null)
+const mailTranslation = ref<MailTranslationState | null>(null)
 watch(() => currentMail.value?.id, () => { mailTranslation.value = null; })
 const showAccountSettingsCard = ref(false)
-const accountSettingsCard = ref(null)
+const accountSettingsCard = ref<ComponentPublicInstance | null>(null)
 const currentAutoRefreshInterval = ref(60)
-const timer = ref(null)
+const timer = ref<ReturnType<typeof setInterval> | null>(null)
+const refreshPaused = ref(false)
 
 const { t } = useScopedI18n('views.index.SimpleIndex')
 
@@ -60,8 +72,9 @@ const fetchMails = async () => {
     requestedPage = request
     try {
         const pagination = inboxShowTotal.value ? '' : '&pagination=simple'
-        const { results, count, hasMore: more } = await api.fetch(`/api/mails?limit=1&offset=${request.page - 1}${pagination}`)
+        const { results, count, hasMore: more } = await api.fetch<MailsResponse>(`/api/mails?limit=1&offset=${request.page - 1}${pagination}`)
         if (requestedPage !== request) return
+        refreshPaused.value = false
         if (typeof more === 'boolean' && !results.length && request.page > 1) {
             currentPage.value = 1
             return
@@ -75,6 +88,7 @@ const fetchMails = async () => {
         return true
     } catch (error) {
         if (requestedPage !== request) return
+        if (error instanceof UnauthorizedError) refreshPaused.value = true
         console.error('Failed to fetch mails:', error)
         message.error('获取邮件失败')
     } finally {
@@ -130,6 +144,7 @@ const totalPages = computed(() => Math.max(1, totalCount.value))
 const canGoPrev = computed(() => currentPage.value > 1)
 const canGoNext = computed(() => hasMore.value ?? (currentPage.value < totalPages.value))
 const isFirstPage = computed(() => currentPage.value === 1)
+const canAutoRefresh = computed(() => isFirstPage.value && !refreshPaused.value)
 
 const prevPage = async () => {
     if (canGoPrev.value) {
@@ -151,7 +166,7 @@ watch(currentPage, () => {
 onMounted(async () => {
     // 启动自动刷新
     timer.value = setInterval(async () => {
-        if (!isFirstPage.value) {
+        if (!canAutoRefresh.value) {
             currentAutoRefreshInterval.value = 60
             return
         }
@@ -166,8 +181,10 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
-    clearInterval(timer.value)
-    timer.value = null
+    if (timer.value !== null) {
+        clearInterval(timer.value)
+        timer.value = null
+    }
     requestedPage = null
 })
 </script>
@@ -219,7 +236,7 @@ onBeforeUnmount(() => {
                         {{ t('mailboxSettings') }}
                     </n-button>
                 </n-flex>
-                <div v-if="isFirstPage" style="text-align: center; margin-top: 12px;">
+                <div v-if="canAutoRefresh" style="text-align: center; margin-top: 12px;">
                     <n-text depth="3" size="12">
                         {{ t('refreshAfter', { msg: Math.max(0, currentAutoRefreshInterval) }) }}
                     </n-text>

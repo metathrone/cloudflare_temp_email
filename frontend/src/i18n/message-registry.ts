@@ -512,6 +512,7 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.Index": {
+    missingMail: { zh: "当前邮箱中未找到这封邮件。请切换到收件邮箱，或检查邮件是否已删除。", en: "Message not found in this mailbox. Switch to the receiving mailbox or check whether the message was deleted." },
     "about": {
       "en": "About",
       "zh": "关于"
@@ -1216,6 +1217,18 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.index.AccountSettings": {
+    pushTitle: { zh: "新邮件通知", en: "New mail notifications" },
+    pushEnable: { zh: "开启", en: "Enable" },
+    cancel: { zh: "取消", en: "Cancel" },
+    pushConfirm: { zh: "开启后，此设备将接收 {address} 的新邮件通知。", en: "This device will receive new mail notifications for {address}." },
+    pushDisable: { zh: "关闭", en: "Disable" },
+    pushUnconfirmed: { zh: "订阅状态未确认，可关闭通知取消订阅。", en: "Subscription unconfirmed. Disable notifications to unsubscribe." },
+    pushInstall: { zh: "请先将网站添加到主屏幕，再从主屏幕打开并开启通知。", en: "Add this site to your Home Screen and open it there to enable notifications." },
+    pushUnsupported: { zh: "请使用 HTTPS 和支持推送的浏览器。", en: "Web Push requires HTTPS and a supported browser." },
+    pushPermission: { zh: "请在浏览器或系统设置中允许通知。", en: "Allow notifications in your browser or device settings." },
+    pushKeyChanged: { zh: "推送密钥已更换。请先关闭此浏览器中其他邮箱的通知，再重新开启。", en: "The push key changed. Turn off notifications for other mailboxes in this browser before enabling them again." },
+    pushError: { zh: "无法更新通知设置，请重试。", en: "Could not update notifications. Try again." },
+    pushRevokeFailed: { zh: "此设备仍可能收到通知，请重新登录邮箱后关闭通知。", en: "Notifications may still arrive on this device. Sign back in to turn them off." },
     customAiModel: { zh: "自定义模型", en: "Custom model" },
     customAiDescription: { zh: "使用自己的模型生成邮件摘要和翻译，需要模型地址和 API Key。", en: "Summarize and translate emails with your own model. Requires an API URL and key." },
     customAiConfigure: { zh: "配置模型", en: "Configure model" },
@@ -1381,7 +1394,28 @@ export const MESSAGE_REGISTRY = {
       "zh": "成功"
     }
   },
+  "components.MailTemplates": {
+    "title": { "en": "Templates", "zh": "邮件模板" },
+    "localOnly": { "en": "Templates save the subject, message and format only in this browser.", "zh": "仅在当前浏览器保存邮件主题、正文和格式。" },
+    "name": { "en": "Template name", "zh": "模板名称" },
+    "save": { "en": "Save template", "zh": "保存模板" },
+    "saved": { "en": "Template saved", "zh": "模板已保存" },
+    "overwrite": { "en": "Replace the saved template with this draft?", "zh": "用当前草稿覆盖同名模板？" },
+    "use": { "en": "Use", "zh": "使用" },
+    "replaceDraft": { "en": "Replace the draft’s subject, message and format?", "zh": "替换当前草稿的主题、正文和格式？" },
+    "delete": { "en": "Delete template", "zh": "删除模板" },
+    "confirmDelete": { "en": "Delete this template?", "zh": "删除这个模板？" },
+    "emptyDraft": { "en": "Enter a subject or message to save a template.", "zh": "填写主题或正文后即可保存为模板。" },
+    "storageError": { "en": "Could not access templates. Check your browser storage.", "zh": "无法读写模板，请检查浏览器存储空间。" },
+  },
   "views.index.SendMail": {
+    "retryBalance": {"en": "Retry loading credits", "zh": "重新获取额度"},
+    "loginForBalance": {"en": "Log in to claim credits", "zh": "登录获取额度"},
+    "bindForBalance": {"en": "Link this mailbox", "zh": "绑定当前邮箱"},
+    "bindTip": {"en": "Link this mailbox to claim send credits.", "zh": "绑定当前邮箱，可领取发件额度。"},
+    "claimTip": {"en": "Log in and link this mailbox to claim send credits.", "zh": "登录并绑定邮箱，可领取发件额度。"},
+    "pending": {"en": "Pending review", "zh": "待审核"},
+    "revokedTip": {"en": "The previous mailbox was deleted. You can request approval again, but default credits are not granted twice.", "zh": "原邮箱已删除，可重新申请人工审核，默认额度不会重复发放。"},
     "balanceUnavailable": {
       "en": "No send balance for this address",
       "zh": "当前地址暂无发信额度"
@@ -2036,6 +2070,22 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.admin.SenderAccess": {
+    "reviewStatus": {
+      "en": "Review status",
+      "zh": "审核状态"
+    },
+    "pending": {
+      "en": "Pending",
+      "zh": "待审核"
+    },
+    "reviewed": {
+      "en": "Reviewed",
+      "zh": "已审核"
+    },
+    "revoked": {
+      "en": "Revoked",
+      "zh": "已失效"
+    },
     "action": {
       "en": "Action",
       "zh": "操作"
@@ -3504,5 +3554,5 @@ export const getMessageSource = <N extends MessageNamespace>(
   key: MessageKey<N>,
   locale: 'en' | 'zh',
 ) => {
-  return MESSAGE_REGISTRY[namespace]?.[key]?.[locale]
+  return (MESSAGE_REGISTRY[namespace]?.[key] as Record<'en' | 'zh', string> | undefined)?.[locale]
 }

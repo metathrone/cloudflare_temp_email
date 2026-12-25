@@ -36,7 +36,8 @@
 
 | 任務         | 方法 | 路徑                                 | 返回                                      |
 | ------------ | ---- | ------------------------------------ | ----------------------------------------- |
-| 地址資訊     | GET  | `/api/settings`                      | `{ address, send_balance }`               |
+| 地址資訊     | GET  | `/api/settings`                      | `{ address }`               |
+| 寄件額度 | GET  | `/api/send_balance`                      | `{ address, send_balance }`               |
 | 列出解析郵件 | GET  | `/api/parsed_mails?limit=&offset=`   | `{ results: [parsedMail], count }`        |
 | 取單封解析   | GET  | `/api/parsed_mail/:id`               | `parsedMail`                              |
 
@@ -81,7 +82,7 @@ Address JWT 走 `Authorization: Bearer`，使用者 JWT 走 `x-user-token`，兩
 
 ```bash
 curl -s "$BASE/api/settings" -H "Authorization: Bearer $JWT" -H "x-custom-auth: ${SITE_PASSWORD:-}"
-# → { "address": "abc123@example.com", "send_balance": 0 }
+# → { "address": "abc123@example.com" }
 ```
 
 返回 `401` 說明 JWT 錯/過期/和 `BASE` 不匹配，請使用者重新提供。
@@ -95,7 +96,7 @@ curl -s "$BASE/api/parsed_mails?limit=20&offset=0" \
 
 ### 3. 傳送郵件
 
-需要 `send_balance > 0`（透過 `/api/settings` 檢視），且部署方已配置傳送方式（Resend / SMTP / Cloudflare Email Routing binding）。
+需要 `send_balance > 0`（透過 `/api/send_balance` 檢視），且部署方已配置傳送方式（Resend / SMTP / Cloudflare Email Routing binding）。
 
 | 任務             | 方法   | 路徑                            | 請求體 / 返回                              |
 | ---------------- | ------ | ------------------------------- | ------------------------------------------ |
@@ -128,7 +129,7 @@ curl -s -X POST "$BASE/api/send_mail" \
 
 ## 回退方案：本地解析 raw
 
-若 `/api/parsed_mails` / `/api/parsed_mail/:id` 返回 `404`（較早部署未包含）或解析異常，回退到 `/api/mails` / `/api/mail/:id` 取 `raw`，**在本地按前端同款策略解析**：`mail-parser-wasm` 優先，失敗時退回 `postal-mime`（實現參見 `frontend/src/utils/email-parser.js`）。
+若 `/api/parsed_mails` / `/api/parsed_mail/:id` 返回 `404`（較早部署未包含）或解析異常，回退到 `/api/mails` / `/api/mail/:id` 取 `raw`，**在本地按前端同款策略解析**：`mail-parser-wasm` 優先，失敗時退回 `postal-mime`（實現參見 `frontend/src/utils/email-parser.ts`）。
 
 ```bash
 npm i mail-parser-wasm postal-mime

@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { NaiveUiResolver } from 'unplugin-vue-components/resolvers'
-import wasm from "vite-plugin-wasm";
+import wasm from 'vite-plugin-wasm'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -16,7 +16,15 @@ export default defineConfig({
   plugins: [
     vue(),
     wasm(),
+    {
+      name: 'web-push',
+      apply: 'build',
+      buildStart() {
+        this.emitFile({ type: 'chunk', id: './src/web-push.ts', fileName: 'web-push.js' })
+      }
+    },
     AutoImport({
+      dts: false,
       imports: [
         'vue',
         {
@@ -31,14 +39,16 @@ export default defineConfig({
       ]
     }),
     Components({
+      dts: false,
       resolvers: [NaiveUiResolver()]
     }),
     VitePWA({
-      registerType: null,
+      registerType: null as unknown as undefined,
       devOptions: {
         enabled: false
       },
       workbox: {
+        importScripts: ['/web-push.js'],
         disableDevLogs: true,
         globPatterns: [],
         runtimeCaching: [],

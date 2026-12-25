@@ -17,9 +17,20 @@
 
 [AI-Extraktion, Zusammenfassungen und Übersetzungen](./ai-extract)
 
+## Benachrichtigungen bei neuen E-Mails {#web-push}
+
+Erst beim Aktivieren in den Postfacheinstellungen über HTTPS wird die Berechtigung angefragt. Ab iOS/iPadOS 16.4 die Website zuerst zum Home-Bildschirm hinzufügen und von dort öffnen. Nur das zuletzt aktivierte Gerät pro Postfach erhält Benachrichtigungen. Betreff, Absender und erkannter Code oder Textvorschau können auch auf dem Sperrbildschirm erscheinen. Antippen öffnet die Mail. Nicht zugestellte Hinweise verfallen nach einer Stunde.
+
+D1 auf `v0.0.13` aktualisieren. Schlüssel mit `npx web-push generate-vapid-keys` erzeugen und den privaten Schlüssel mit `wrangler secret put VAPID_PRIVATE_KEY` speichern. `ENABLE_WEB_PUSH=true` · `VAPID_PUBLIC_KEY` · `VAPID_SUBJECT=mailto:admin@example.com`
+
+Die Bindung gilt bis zu 180 Tage, begrenzt durch die Laufzeit des Postfachs und des Browser-Abos. Ein Besuch in den letzten 30 Tagen verlängert sie automatisch. Das Deaktivieren betrifft nur dieses Postfach.
+
 ## Komponieren, antworten und versenden {#compose-reply-and-forward}
 
 - Verwenden Sie **E-Mail senden**, um den Absender auszuwählen, den Empfänger und den Betreff einzugeben, und dann in Text oder HTML zu schreiben.
+- Öffnen Sie **Vorlagen**, geben Sie einen Namen ein und wählen Sie **Vorlage speichern**. Verwenden Sie zum Aktualisieren denselben Namen. Beim Anwenden bleiben Absender und Empfänger erhalten.
+  - Betreff, Nachricht und Format werden nur in diesem Browser und für jedes Postfach getrennt gespeichert. Ein neu angelegtes Postfach mit derselben Adresse übernimmt keine alten Vorlagen. Admin-Vorlagen sind separat gespeichert.
+  - Beim Abmelden oder Löschen des Postfachs auf dem Server bleiben lokale Kopien erhalten. Mit **Vorlage löschen** entfernen Sie eine einzelne Vorlage. Wenn Sie im Browser die Daten dieser Website löschen, entfernen Sie alle Vorlagen, auch die gelöschter Postfächer, und alle weiteren lokalen Daten dieser Website.
 - Verwenden Sie **Antworten** oder **Weiterleiten** im Leser, um mit der ausgewählten Nachricht zu beginnen.
 - Prüfen Sie **Postausgang** nach der Versendung.
 - Der Site ist eine konfigurierte Versandmethode erforderlich, und die Postfach benötigt Zugriff auf den Versand.

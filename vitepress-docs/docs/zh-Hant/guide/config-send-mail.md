@@ -30,6 +30,8 @@ Workers Paid 每月含 3,000 封，超出部分 $0.35 / 1000 封。
 > [!NOTE]
 > 將 Worker Secret `SEND_MAIL_FALLBACK_PROVIDERS` 設為有序 JSON 陣列，例如 `[{"provider":"resend","resendToken":"re_..."},{"provider":"smtp","smtpConfig":{"example.com":{"host":"smtp.example.com","port":465,"secure":true,"authType":["plain","login"],"credentials":{"username":"...","password":"..."}}}}]`。每項使用自己的 Resend Token，或採用與 `SMTP_CONFIG` 相同的網域設定格式。寄送失敗時依序嘗試下一項，成功即停止。若服務已受理但回應逾時，收件人可能收到重複郵件。備用管道寄送成功後依一般寄信規則扣款。
 >
+> 可在備用 Resend 項目中加入 `"domains":["example.com"]`，精確比對寄件者網域，忽略大小寫和前後空白。省略 `domains` 時適用於所有網域，設為 `[]` 時略過該項目。
+>
 > 在管理後台的使用者設定中保留原驗證碼寄件人，並在 **備用驗證碼寄件人** 中依序加入地址。每個地址都應使用已設定寄信的網域，每次嘗試使用同一組驗證碼。能查看實際寄件信箱「寄件備份」的人也能看到驗證碼。系統驗證碼不扣寄件地址餘額，仍計入全站寄件額度。
 
 ## 使用 Cloudflare `send_email` binding（推薦）
@@ -189,6 +191,10 @@ wrangler secret put SMTP_CONFIG
 
 郵箱地址傳送郵件需要有該地址的發信餘額。餘額機制如下：
 
+D1 `v0.0.14` · `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE = true` · `DEFAULT_SEND_BALANCE = 5`
+
+此設定下，只有沒有寄信紀錄的信箱在綁定後可領取一次 5 封額度，已有待審核申請的信箱不會自動領取。自動發放標為「已審核」，手動申請標為「待審核」。刪除信箱會保留既有寄信紀錄，狀態改為「已失效」，同時停用寄信並清空餘額。重建同名信箱後可重新申請人工審核，審核前餘額仍是 0。只有管理員主動刪除寄信紀錄才能重設預設額度領取資格。
+
 1. **自動初始化預設額度**：當 `DEFAULT_SEND_BALANCE > 0` 時，使用者開啟前端發信頁或第一次呼叫發信介面時，系統會自動為該地址初始化預設額度
 2. **手動申請**：如果 `DEFAULT_SEND_BALANCE = 0`，使用者可以在前端切換到目標郵箱地址並點選「申請許可權」，為當前地址建立待管理員處理的發信許可權記錄
 3. **無限制傳送**：以下方式可以跳過餘額檢查：
@@ -196,7 +202,7 @@ wrangler secret put SMTP_CONFIG
    - 配置 `NO_LIMIT_SEND_ROLE` 環境變數，指定可以無限傳送的使用者角色
 
 > [!NOTE]
-> `DEFAULT_SEND_BALANCE` 僅在地址尚無 `address_sender` 記錄時自動插入初始額度（`ON CONFLICT DO NOTHING`），已有記錄（包括管理員禁用或手動設定的行）一律保持原樣，runtime 不會修改；歷史異常或被禁用的地址需由管理員在後臺手動啟用並設定餘額。
+> 兌換碼會增加目標信箱的寄信額度。沒有寄信紀錄且符合領取條件時，系統先發放預設額度，再累加兌換額度。若原紀錄因刪除信箱而失效，重建後兌換只啟用本次兌換的額度。管理員主動停用的信箱仍須由管理員重新啟用。
 >
 > 相容通道直接寄送成功時計入寄信額度，不扣餘額。需要檢查餘額的寄件人透過第 2 至 4 層或備用管道寄送成功時扣餘額。
 >

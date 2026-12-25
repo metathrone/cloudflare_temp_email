@@ -17,9 +17,20 @@
 
 [Estrazione, sintesi e traduzione dell'IA](./ai-extract)
 
+## Notifiche per nuove email {#web-push}
+
+Il permesso viene richiesto solo quando attivi le notifiche nelle impostazioni della casella tramite HTTPS. Su iOS/iPadOS 16.4 o successivi aggiungi il sito alla schermata Home e aprilo da lì. Solo l’ultimo dispositivo attivato per ogni casella riceve le notifiche. L’oggetto, il mittente e il codice estratto o un’anteprima possono apparire sulla schermata di blocco. Tocca per aprire il messaggio. Gli avvisi non recapitati scadono dopo un’ora.
+
+Aggiorna D1 a `v0.0.13`. Genera le chiavi con `npx web-push generate-vapid-keys` e salva la chiave privata con `wrangler secret put VAPID_PRIVATE_KEY`. `ENABLE_WEB_PUSH=true` · `VAPID_PUBLIC_KEY` · `VAPID_SUBJECT=mailto:admin@example.com`
+
+Il collegamento dura fino a 180 giorni, entro la scadenza della casella e dell’abbonamento del browser. Si rinnova aprendo la casella negli ultimi 30 giorni. La disattivazione non riguarda le altre caselle.
+
 ## Compose, risposta e avanti {#compose-reply-and-forward}
 
 - Uso **Invia la mail** per scegliere il mittente, inserire il destinatario e il soggetto, quindi scrivere in testo normale o HTML.
+- Apri **Modelli**, inserisci un nome e seleziona **Salva modello**. Usa lo stesso nome per aggiornare un modello. Quando lo applichi, il mittente e il destinatario rimangono invariati.
+  - Oggetto, messaggio e formato vengono salvati solo in questo browser, separatamente per ogni casella. Una casella ricreata con lo stesso indirizzo non eredita i vecchi modelli. I modelli della console di amministrazione sono separati.
+  - Le copie locali rimangono dopo la disconnessione o l’eliminazione della casella sul server. Usa **Elimina modello** per rimuoverne una. Cancellando i dati di questo sito nel browser si eliminano tutti i modelli, inclusi quelli delle caselle eliminate, e gli altri dati locali del sito.
 - Uso **Rispondi** o **Avanti** nel lettore per iniziare con il messaggio selezionato.
 - Check **Inviato** dopo l'invio.
 - Il sito ha bisogno di un metodo di invio configurato e la casella di posta ha bisogno di inviare l'accesso.

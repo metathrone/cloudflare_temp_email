@@ -20,6 +20,10 @@
 | `ENABLE_USER_CREATE_EMAIL` | テキスト/JSON   | いいえ       | ユーザーがメールボックスを作成できるかどうか                             | `false`              | `true` |
 | `ENABLE_USER_DELETE_EMAIL` | テキスト/JSON   | いいえ       | ユーザーがメールを削除できるかどうか                                | `false`              | `true` |
 | `ENABLE_MAIL_READ_STATUS`  | テキスト/JSON   | いいえ       | 読んだ/未読のメール状態を有効にする。有効にする前にデータベーススキーマをアップグレードする | `false` | `true` |
+| `ENABLE_WEB_PUSH` | Text/JSON | いいえ | [新着メール通知](./feature/mailbox#web-push) · D1 `v0.0.13` | `false` | `true` |
+| `VAPID_PUBLIC_KEY` | Text | いいえ | Web Push · 公開鍵 | — | Base64url |
+| `VAPID_PRIVATE_KEY` | Secret | いいえ | Web Push · 秘密鍵 | — | Base64url |
+| `VAPID_SUBJECT` | Text | いいえ | Web Push · 連絡先 | — | `mailto:admin@example.com` |
 | `ENABLE_MAIL_PROCESSING`   | テキスト/JSON   | いいえ       | [サイトAIサービス](./feature/ai-extract#mail-processing)を通じて、自動抽出とは独立して、オンデマンドの要約や翻訳を有効にする | `false` | `true` |
 | `ENABLE_CUSTOM_MAIL_PROCESSING` | テキスト/JSON | いいえ | すべてのメールボックスで[ブラウザで設定するモデル](./feature/ai-extract#custom-mail-models)を許可する | `false` | `true` |
 | `ENABLE_MAIL_PROCESSING_READ_FROM_SERVER` | テキスト/JSON | いいえ | ブラウザが提供する内容を受け取るのではなく、保存されたメールを読み取り、要約や翻訳を行う | `false` | `true` |
@@ -73,6 +77,7 @@
 | `DOMAIN_LABELS`                       | JSON      | いいえ       | 中国語ドメインの場合は、DOMAIN_LABELSを使用してローカライズされた名前を表示します。                                                                                                                                                 | `[]`; 元の名前 | `["中文.awsl.uk", "dreamhunter2333.xyz"]` |
 | `ENABLE_AUTO_REPLY`                   | テキスト/JSON | いいえ       | 自動でメール返信を許可する。送信者フィルター（`source_prefix`）は3つのモードをサポートする：すべての送信者に合致する場合は空値、`startsWith`のマッチングには接頭辞、regexマッチングには`/regex/`構文（例：`/@example\.com$/`） | `false` | `true` |
 | `DEFAULT_SEND_BALANCE`                | 数値/テキスト | いいえ     | デフォルトのメール送信残高。 `0` より大きい場合、ユーザーが設定ページを開いたときや初めてメールを送信する際に自動的に初期化されます。                                                                   | `0`                  | `1`                                       |
+| `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE` | テキスト/JSON | いいえ | 登録アカウントに連携したメールボックスにのみ初期送信枠を付与します。 | `false` | `true` |
 | `ENABLE_ADDRESS_PASSWORD`             | テキスト/JSON | いいえ       | アドレスパスワード機能を有効にする。パスワードは新しいアドレス用に生成され、ログインや変更に使用できる。                                                                                            | `false`              | `true`                                    |
 | `ADDRESS_PASSWORD_LOGIN_ONLY`         | テキスト/JSON | いいえ       | `ENABLE_ADDRESS_PASSWORD=true`で有効です。パスワードログインのみを表示し、作成時、ログイン時、認可されたアクセス時に30日間有効なメールボックスJWTを発行します。旧式の認証情報、リンク、APIアクセスは引き続き利用可能です。[メールボックスセッション](./feature/mail-api#mailbox-password-jwt-validation-and-renewal)を参照してください。 | `false` | `true` |
 | `ENABLE_AGENT_EMAIL_INFO`             | テキスト/JSON | いいえ       | フロントエンドの「アドレス認証情報と接続方法」ダイアログにAIエージェントのアクセス情報を表示する（Address JWT、解析されたメールAPI、スキルリンク）                                                                           | `false`              | `true`                                    |

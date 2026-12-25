@@ -19,6 +19,10 @@
 
 ### Funzionalità
 
+- feat: |Email| Consenti di limitare ogni canale Resend di riserva a specifici domini del mittente.
+- feat: |Email| Limita il saldo iniziale alle caselle collegate e mostra lo stato delle richieste. Eliminando la casella si conserva la richiesta e si disattiva l’invio.
+- feat: |Email| Salva e riutilizza modelli di email personalizzati in questo browser per ciascuna casella di posta (#790).
+- feat: |Web Push| Ricevi notifiche per le nuove email anche a pagina chiusa.
 - feat: |Email| Aggiunge un controllo IA facoltativo per bloccare gli invii abusivi. Le email di verifica del sistema rientrano nel limite globale senza scalare il saldo dell’indirizzo mittente.
 - feat: |Email| Aggiunge un canale di riserva facoltativo tramite Resend o SMTP e un menu a discesa a selezione multipla per i mittenti di verifica di riserva. Invia le email di verifica nella lingua dell’utente.
 - feat: |i18n| Aggiungere il vietnamita (`vi`) all’interfaccia, ai messaggi del Worker, a Telegram e ai riepiloghi e alle traduzioni delle email con IA.
@@ -31,6 +35,10 @@
 
 ### Correzioni di bug
 
+- fix: |Email| Registra il motivo per cui `/user_api/verify_code` rifiuta una richiesta con HTTP 400.
+- fix: |Email| Se il caricamento dei crediti di invio non riesce, è ancora possibile eliminare i modelli locali e riprovare in entrambe le interfacce.
+- fix: |Email| Caricamento separato dei crediti di invio per mantenere accessibile la posta in arrivo prima della migrazione dello stato di approvazione.
+- fix: |Web Push| La mancata revoca delle notifiche non impedisce più di uscire dalla casella. La mini app di Telegram nasconde le impostazioni Web Push e mantiene gli abbonamenti del browser quando si scollega una casella.
 - fix: |Frontend| Aggiornare Turnstile se la creazione della casella di posta non riesce e attendere un nuovo token prima di riprovare.
 - fix: |IMAP Proxy| Inviare durante STARTTLS l'intera catena di certificati di `imap_tls_cert` e non solo il certificato foglia, così i client non falliscono più con "unable to get local issuer certificate" quando si usa un PEM fullchain.
 - fix: |Autenticazione| Applicare il limite di richieste per IP configurato agli accessi con password alle caselle di posta e agli account utente e confrontare le password in tempo costante. Il confronto a tempo costante si applica anche alle password di amministrazione e di accesso al sito.

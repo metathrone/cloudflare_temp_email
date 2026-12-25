@@ -30,6 +30,8 @@ Ciascuno `/api/send_mail` richiesta corrisponde ai canali in ordine; **il primo 
 > [!NOTE]
 > Imposta il segreto Worker `SEND_MAIL_FALLBACK_PROVIDERS` con un array JSON ordinato, per esempio `[{"provider":"resend","resendToken":"re_..."},{"provider":"smtp","smtpConfig":{"example.com":{"host":"smtp.example.com","port":465,"secure":true,"authType":["plain","login"],"credentials":{"username":"...","password":"..."}}}}]`. Ogni voce usa un token Resend dedicato o la configurazione SMTP per dominio nel formato di `SMTP_CONFIG`. Se l’invio fallisce, si prova la voce successiva fino al primo successo. Un timeout dopo l’accettazione può causare una doppia consegna. Per gli invii di riserva riusciti valgono le normali regole di addebito.
 >
+> Aggiungi `"domains":["example.com"]` a una voce Resend di riserva per richiedere una corrispondenza esatta del dominio del mittente, ignorando maiuscole, minuscole e spazi iniziali e finali. Senza `domains` sono ammessi tutti i domini. Con `[]` la voce viene saltata.
+>
 > Nelle impostazioni utente dell’amministrazione, conserva il mittente principale e aggiungi gli indirizzi nell’ordine desiderato in **Mittenti di verifica di riserva**. Usa un dominio di invio configurato per ciascun indirizzo. Ogni tentativo usa lo stesso codice di verifica. Chi ha accesso alla posta inviata della casella utilizzata può leggere il codice. Le email di verifica del sistema rientrano nel limite globale senza scalare il saldo dell’indirizzo mittente.
 
 ## Utilizzando Cloudflare `send_email` Binding (ricomposto) {#using-the-cloudflare-send-email-binding-recommended}
@@ -189,6 +191,10 @@ La richiesta riguarda solo l'indirizzo selezionato in quel momento. Dopo aver ef
 
 Un indirizzo e-mail ha bisogno di un proprio equilibrio di invio per inviare e-mail. Il meccanismo di equilibrio funziona come segue:
 
+D1 `v0.0.14` · `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE = true` · `DEFAULT_SEND_BALANCE = 5`
+
+Con queste impostazioni, una casella collegata riceve 5 crediti una sola volta se non esiste alcun record di autorizzazione all’invio. Anche una richiesta in sospeso blocca l’accredito. Gli accrediti automatici risultano verificati e le richieste manuali restano in sospeso. Eliminando la casella si conserva il record esistente come revocato, si disabilita l’invio e si azzera il saldo. Dopo la ricreazione è possibile richiedere una nuova verifica con saldo zero. Solo un amministratore può ripristinare il diritto ai crediti iniziali eliminando il record.
+
 1. **Auto-initialize Predefinito Quota**Quando `DEFAULT_SEND_BALANCE > 0`, il sistema inizializza automaticamente la quota di default quando l'utente apre la pagina di invio o chiama la mail di invio API per la prima volta
 2. **Richiesta manuale**: Se `DEFAULT_SEND_BALANCE = 0`, passare all'indirizzo email di destinazione nel frontend e fare clic **Richiesta di accesso** per creare un record di accesso in attesa per l'indirizzo corrente
 3. **Invio illimitato**: I seguenti metodi possono bypassare i controlli di bilancio:
@@ -196,7 +202,7 @@ Un indirizzo e-mail ha bisogno di un proprio equilibrio di invio per inviare e-m
    - Configurare la variabile di ambiente `NO_LIMIT_SEND_ROLE` per specificare ruoli che possono inviare senza limiti
 
 > [!NOTE]
-> L’inizializzazione tramite `DEFAULT_SEND_BALANCE` inserisce la quota solo se non esiste ancora una riga `address_sender` (`ON CONFLICT DO NOTHING`). I codici di riscatto per crediti possono aumentare un saldo esistente. Per riattivare un indirizzo disabilitato serve comunque l’intervento dell’amministratore.
+> Il codice aggiunge crediti alla casella di destinazione. Una casella idonea senza record riceve prima i crediti iniziali. Se l’eliminazione ha revocato un record esistente, dopo la ricreazione si attivano solo i crediti riscattati. Solo un amministratore può riattivare una casella disabilitata manualmente.
 >
 > La consegna diretta tramite il canale di compatibilità conta ai fini dei limiti senza consumare saldo. Per i mittenti soggetti a verifica del saldo, gli invii riusciti tramite i livelli da 2 a 4 o un canale di riserva consumano saldo.
 >

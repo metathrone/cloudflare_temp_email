@@ -30,6 +30,8 @@ Cada solicitud `/api/send_mail` coincide con los canales en orden; **el primer h
 > [!NOTE]
 > Configura el secreto del Worker `SEND_MAIL_FALLBACK_PROVIDERS` con una lista JSON ordenada, por ejemplo `[{"provider":"resend","resendToken":"re_..."},{"provider":"smtp","smtpConfig":{"example.com":{"host":"smtp.example.com","port":465,"secure":true,"authType":["plain","login"],"credentials":{"username":"...","password":"..."}}}}]`. Cada entrada usa su propio token de Resend o la configuración SMTP por dominio con el formato de `SMTP_CONFIG`. Si el envío falla, se prueba la siguiente opción hasta que una tenga éxito. Si la respuesta tarda demasiado tras aceptar el mensaje, puede haber entregas duplicadas. Los envíos de respaldo exitosos siguen las reglas de saldo habituales.
 >
+> Añade `"domains":["example.com"]` a una entrada de respaldo de Resend para exigir una coincidencia exacta del dominio del remitente, sin distinguir mayúsculas y minúsculas ni tener en cuenta los espacios iniciales y finales. Si omites `domains`, se admiten todos los dominios. Con `[]` se omite esa entrada.
+>
 > En la configuración de usuarios del panel de administración, conserva el remitente principal y añade las direcciones en orden en **Remitentes de verificación de respaldo**. Usa un dominio de envío configurado para cada dirección. Todos los intentos usan el mismo código de verificación. Quien tenga acceso a la carpeta de enviados del remitente podrá leer el código. Los correos de verificación del sistema cuentan para el límite global sin descontar saldo de la dirección remitente.
 
 ## Usar el enlace de binding `send_email` de Cloudflare (Recomendado) {#using-the-cloudflare-send-email-binding-recommended}
@@ -189,6 +191,10 @@ La solicitud afecta únicamente la dirección seleccionada en ese momento. Despu
 
 Un correo electrónico necesita su propio saldo de envío para enviar correos. El mecanismo de saldo funciona de la siguiente manera:
 
+D1 `v0.0.14` · `DISABLE_ANONYMOUS_DEFAULT_SEND_BALANCE = true` · `DEFAULT_SEND_BALANCE = 5`
+
+Con esta configuración, un buzón vinculado recibe 5 créditos una sola vez si no tiene registro de permiso de envío. Las solicitudes pendientes también impiden la asignación. Las asignaciones automáticas figuran como revisadas y las solicitudes manuales como pendientes. Al eliminar el buzón se conserva el registro anterior como revocado, se desactiva el envío y se borra el saldo. Al recrearlo se puede solicitar otra revisión con saldo cero. Solo un administrador puede restablecer la asignación inicial eliminando el registro.
+
 1. **Auto-inicialización del límite por defecto**: Cuando `DEFAULT_SEND_BALANCE > 0`, el sistema inicializa automáticamente el límite por defecto cuando el usuario abre la página de envío o llama a la API send-mail por primera vez.
 2. **Solicitud de Manual**: Si `DEFAULT_SEND_BALANCE = 0`, cambie a la dirección de correo electrónico objetivo en la interfaz y haga clic en **Solicitar Acceso** para crear un registro pendiente de acceso de envío para la dirección actual.
 3. **Envío ilimitado**: Los métodos siguientes pueden evitar los controles de saldo:
@@ -196,7 +202,7 @@ Un correo electrónico necesita su propio saldo de envío para enviar correos. E
    - Configure la variable de entorno `NO_LIMIT_SEND_ROLE` para especificar los roles que pueden enviar sin limitaciones.
 
 > [!NOTE]
-> `DEFAULT_SEND_BALANCE` solo inserta una cuota inicial para direcciones que aún no tienen una fila `address_sender` (`ON CONFLICT DO NOTHING`); las filas existentes —incluyendo las deshabilitadas por el administrador o editadas por él— nunca son modificadas por el camino de ejecución. Para restablecer una dirección que haya sido deshabilitada o existente previamente, es necesario acceder a la consola administrativa (habilitar + establecer saldo).
+> El código añade créditos al buzón de destino. Si no existe un registro y el buzón cumple los requisitos, recibe primero los créditos iniciales. Si la eliminación revocó un registro existente, al recrear el buzón solo se activan los créditos canjeados. Solo un administrador puede levantar una suspensión administrativa.
 >
 > El envío directo por el canal compatible cuenta para los límites sin consumir saldo. Para los remitentes sujetos al control de saldo, los envíos exitosos por los niveles 2 a 4 o un canal de respaldo consumen saldo.
 >

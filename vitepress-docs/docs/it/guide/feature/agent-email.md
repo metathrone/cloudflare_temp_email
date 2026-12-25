@@ -36,7 +36,8 @@ Per permettere agli agenti di consumare direttamente la casella di posta, il pro
 
 | Compiti                    | Metodo | Sentiero                                 | Resi                                   |
 | ----------------------- | ------ | ------------------------------------ | ----------------------------------------- |
-| Indirizzo info            | GET    | `/api/settings`                      | `{ address, send_balance }`               |
+| Indirizzo info            | GET    | `/api/settings`                      | `{ address }`               |
+| Crediti di invio | GET    | `/api/send_balance`                      | `{ address, send_balance }`               |
 | Elenco delle mail parsed       | GET    | `/api/parsed_mails?limit=&offset=`   | `{ results: [parsedMail], count }`        |
 | Ottenere una posta parsed     | GET    | `/api/parsed_mail/:id`               | `parsedMail`                              |
 
@@ -81,7 +82,7 @@ Passare una password del sito facoltativa agli esempi tramite la variabile ambie
 
 ```bash
 curl -s "$BASE/api/settings" -H "Authorization: Bearer $JWT" -H "x-custom-auth: ${SITE_PASSWORD:-}"
-# → { "address": "abc123@example.com", "send_balance": 0 }
+# → { "address": "abc123@example.com" }
 ```
 
 Se il `401` contiene un errore JSON relativo alla password del sito, controlla `x-custom-auth`. Altrimenti controlla il JWT dell’indirizzo e `BASE`, e chiedi un nuovo JWT se è scaduto.
@@ -95,7 +96,7 @@ curl -s "$BASE/api/parsed_mails?limit=20&offset=0" \
 
 ### 3. Inviare la posta {#_3-send-mail}
 
-Richiede `send_balance > 0` (controllare via `/api/settings`). L'implementazione deve avere un metodo di invio configurato (Resend / SMTP / Cloudflare Email Routing vincolante).
+Richiede `send_balance > 0` (controllare via `/api/send_balance`). L'implementazione deve avere un metodo di invio configurato (Resend / SMTP / Cloudflare Email Routing vincolante).
 
 | Compiti                    | Metodo | Sentiero                            | Corpo / Resi                              |
 | ----------------------- | ------ | ------------------------------- | ------------------------------------------- |
@@ -128,7 +129,7 @@ curl -s -X POST "$BASE/api/send_mail" \
 
 ## Fallback: la parsa locale della fonte grezza {#fallback-local-parse-of-raw-source}
 
-Segnala `/api/parsed_mails` / `/api/parsed_mail/:id` restituisce `404` (distribuzione più vecchia) o un errore di parse, tornare indietro a `/api/mails` / `/api/mail/:id` (RFC822) `raw`) e **parse localmente con la stessa strategia del frontend**: `mail-parser-wasm` prima, `postal-mime` come fallback (riferimento di attuazione: `frontend/src/utils/email-parser.js`).
+Segnala `/api/parsed_mails` / `/api/parsed_mail/:id` restituisce `404` (distribuzione più vecchia) o un errore di parse, tornare indietro a `/api/mails` / `/api/mail/:id` (RFC822) `raw`) e **parse localmente con la stessa strategia del frontend**: `mail-parser-wasm` prima, `postal-mime` come fallback (riferimento di attuazione: `frontend/src/utils/email-parser.ts`).
 
 ```bash
 npm i mail-parser-wasm postal-mime

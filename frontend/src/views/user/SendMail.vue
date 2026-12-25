@@ -5,6 +5,7 @@ import { useScopedI18n } from '@/i18n/app'
 import { computed, onMounted, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { SendRound } from '@vicons/material'
 import AdminContact from '../common/AdminContact.vue'
+import MailTemplates from '../../components/MailTemplates.vue'
 import ShadowHtmlComponent from '../../components/ShadowHtmlComponent.vue'
 
 import { useGlobalState } from '../../store'
@@ -201,6 +202,9 @@ onMounted(async () => {
             <template #header>
                 <div class="composer-title">
                     <h2>{{ t('composeMail') }}</h2>
+                    <MailTemplates v-if="addressId" :key="addressId" :scope="`mailbox:${addressId}`"
+                        :address="settings.address" v-model="sendMailModel" :disabled="sending"
+                        :delete-only="!(settings.send_balance > 0)" @applied="isPreview = false" />
                 </div>
             </template>
             <template #header-extra>
@@ -231,9 +235,15 @@ onMounted(async () => {
                     <div class="access-state">
                         <div class="access-copy">
                             <h3>{{ t('balanceUnavailable') }}</h3>
-                            <p>{{ t('requestAccessTip', { address: settings.address }) }}</p>
+                            <p v-if="settings.send_access_status === 'pending'">{{ t('requestSuccess') }}</p>
+                            <p v-else-if="settings.send_access_status === 'revoked'">{{ t('revokedTip') }}</p>
+                            <p v-else>{{ t('requestAccessTip', { address: settings.address }) }}</p>
                         </div>
-                        <n-button type="primary" @click="requestAccess">{{ t('requestAccess') }}</n-button>
+                        <n-button type="primary"
+                            :disabled="settings.send_access_status === 'pending'"
+                            @click="requestAccess">
+                            {{ settings.send_access_status === 'pending' ? t('pending') : t('requestAccess') }}
+                        </n-button>
                     </div>
                     <div class="admin-contact"><AdminContact /></div>
                 </div>
