@@ -4,9 +4,11 @@ import { useScopedI18n } from '@/i18n/app';
 import { ContentCopyOutlined, LinkRound, CodeRound } from '@vicons/material';
 import { useMessage } from 'naive-ui';
 import { useGlobalState } from '../store';
+import { useIsMobile } from '../utils/composables';
 
 const message = useMessage();
 const { isDark } = useGlobalState();
+const isMobile = useIsMobile();
 
 // Dark mode: use Gmail's softer blue (#A8C7FA) for better readability
 const alertThemeOverrides = computed(() => {
@@ -129,6 +131,7 @@ const openLink = () => {
         <n-text v-if="aiExtract.type === 'auth_code'" strong style="font-size: 18px; font-family: monospace;">
           {{ aiExtract.result }}
         </n-text>
+        <span v-else-if="isMobile" style="overflow-wrap: anywhere;">{{ displayText }}</span>
         <n-ellipsis v-else style="max-width: 400px;">
           {{ displayText }}
         </n-ellipsis>
@@ -146,7 +149,7 @@ const openLink = () => {
       <template #icon>
         <n-icon :component="typeIcon" />
       </template>
-      <n-ellipsis style="max-width: 150px;">
+      <n-ellipsis :tooltip="!isMobile" style="max-width: 150px;">
         {{ typeLabel }}: {{ displayText }}
       </n-ellipsis>
     </n-tag>

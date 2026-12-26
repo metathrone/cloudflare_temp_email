@@ -35,10 +35,21 @@
 
 ### Corrections des bugs
 
+- fix: |API| Renvoyer HTTP 400 si le corps de la requête contient du JSON mal formé.
+- fix: |i18n| Afficher le chinois simplifié en premier et l’anglais en deuxième dans les menus de langue sans modifier la détection de la langue du navigateur.
+- fix: |Telegram| Lors du blocage ou du déblocage du bot, le changement de statut est confirmé sans envoyer de message à l’utilisateur afin d’éviter les erreurs et les nouvelles tentatives de livraison du webhook.
+- fix: |Transmission des courriels| Si une destination de `FORWARD_ADDRESS_LIST` échoue (par exemple parce qu’elle n’est pas vérifiée), le transfert continue vers les autres adresses.
+- fix: |Interface| Le menu des langues reste accessible lorsqu’une annonce du site est affichée.
+- fix: |Interface| Les longs libellés de liens et les URL extraits par l’IA passent à la ligne dans la vue mobile des messages.
+- fix: |Interface| Si un module de l’interface ne se charge pas après le déploiement, la page est rechargée 1, 3 et 8 secondes après le premier échec, au maximum trois fois par minute.
+- fix: |Interface| Cloudflare Pages renvoie le code HTTP 404 pour les fichiers introuvables sous `/assets/`.
+- fix: |Administration| Évite les requêtes en double lors d’un changement de type ou d’une recherche de codes d’échange à partir de la deuxième page.
 - fix: |E-mail| Journaliser le motif du rejet d’une requête par `/user_api/verify_code` avec le statut HTTP 400.
+- fix: |E-mail| Journaliser le motif du rejet d’une requête par `/api/new_address` avec le statut HTTP 400.
 - fix: |E-mail| Si le chargement des crédits d’envoi échoue, les modèles locaux restent supprimables et les deux interfaces proposent de réessayer.
 - fix: |E-mail| Charger les crédits d’envoi séparément pour que la boîte de réception reste accessible avant la migration du statut de validation.
 - fix: |Web Push| L’échec de la révocation ne bloque plus la déconnexion de la boîte mail. La mini-app Telegram masque les paramètres Web Push et conserve les abonnements du navigateur lors de la dissociation d’une boîte mail.
+- fix: |Interface| À l’ouverture de la page d’envoi, les identifiants expirés du compte ne sont plus réutilisés et la boîte mail reste connectée.
 - fix: |Interface| Actualiser Turnstile en cas d’échec de la création d’une boîte mail et attendre un nouveau jeton avant de réessayer.
 - fix: |Proxy IMAP| Envoyer toute la chaîne de certificats de `imap_tls_cert` lors du STARTTLS, et plus seulement le certificat feuille, pour que les clients ne rejettent plus le certificat (« unable to get local issuer certificate ») avec un fichier fullchain.
 - fix: |Authentification| Appliquer la limite de requêtes par IP configurée aux connexions par mot de passe aux boîtes mail et aux comptes utilisateur, et comparer les mots de passe en temps constant. La comparaison en temps constant s’applique aussi aux mots de passe d’administration et d’accès au site.
