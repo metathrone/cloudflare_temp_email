@@ -19,6 +19,9 @@
 
 ### Fonctionnalités
 
+- feat: |UI| Modernise les vues d’entrée (Connexion, Barre d’adresse, Échange de code et À propos) avec des cartes adaptées au thème, un espacement soigné et des modales responsives.
+- feat: |UI| Modernise la barre supérieure, le pied de page et la structure avec en-tête fixe, bascule rapide du thème et tiroir plein écran sur mobile avec sélecteur de thème à trois états.
+- feat: |UI| Ajoute les modes de thème Automatique, Clair et Sombre ainsi que 5 thèmes prédéfinis clairs et sombres dans les paramètres d’Apparence.
 - feat: |E-mail| Permettre de limiter chaque relais Resend de secours à certains domaines d’expédition.
 - feat: |E-mail| Limitez le solde initial aux boîtes associées et suivez les demandes. La suppression de la boîte conserve la demande et désactive les envois.
 - feat: |E-mail| Enregistrez et réutilisez des modèles de courriel personnalisés dans ce navigateur pour chaque boîte mail (#790).
@@ -35,6 +38,9 @@
 
 ### Corrections des bugs
 
+- fix: |Interface| Réessayer de charger la feuille de style principale jusqu’à trois fois sans recharger la page.
+- fix: |Interface| Afficher en entier les noms des modes et des thèmes prédéfinis sur les écrans étroits dans les paramètres d’apparence.
+- fix: |Interface| Aligner le texte de l’annonce sur la page « À propos » selon le sens de lecture.
 - fix: |API| Renvoyer HTTP 400 si le corps de la requête contient du JSON mal formé.
 - fix: |i18n| Afficher le chinois simplifié en premier et l’anglais en deuxième dans les menus de langue sans modifier la détection de la langue du navigateur.
 - fix: |Telegram| Lors du blocage ou du déblocage du bot, le changement de statut est confirmé sans envoyer de message à l’utilisateur afin d’éviter les erreurs et les nouvelles tentatives de livraison du webhook.

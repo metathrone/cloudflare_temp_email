@@ -19,6 +19,9 @@
 
 ### Features
 
+- feat: |UI| Refresh entry views (Login, Address Bar, Redeem, About) with theme-aware cards, cleaner spacing, and responsive modals.
+- feat: |UI| Refresh top navigation bar, footer, and page shell with sticky header, quick theme toggle, and fullscreen mobile drawer with tri-state theme switcher.
+- feat: |UI| Add Auto/Light/Dark theme modes with 5 built-in light and dark presets in Appearance settings.
 - feat: |Email| Allow each Resend fallback to be limited to specific sender domains.
 - feat: |Email| Allow sites to restrict default send credits to linked mailboxes and track request reviews. Deleting a mailbox retains its request and disables sending.
 - feat: |Email| Save and reuse custom email templates in this browser, separately for each mailbox (#790).
@@ -35,6 +38,9 @@
 
 ### Bug Fixes
 
+- fix: |Frontend| Retry loading the main stylesheet up to three times without reloading the page.
+- fix: |Frontend| Show full theme mode and preset names on narrow screens in Appearance.
+- fix: |Frontend| Align announcement text on the About page with the reading direction.
 - fix: |API| Return HTTP 400 for malformed JSON request bodies.
 - fix: |i18n| List Simplified Chinese first and English second in language menus without changing browser language detection.
 - fix: |Telegram| Acknowledge bot status updates without replying when users block or unblock the bot, preventing failed webhook deliveries and retries.
