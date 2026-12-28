@@ -54,6 +54,19 @@ for (const mode of ['default', 'password-only', 'password-disabled']) {
   });
 }
 
+test('mailbox login returns to sign-in when creation becomes unavailable', async ({ page }) => {
+  await page.goto(`${FRONTEND_URL}/en/`);
+  await page.getByRole('button', { name: 'Create Email Address', exact: true }).click();
+  await expect(page.getByTestId('register-form')).toBeVisible();
+  await page.evaluate(async () => {
+    const storeModule = '/src/store/index.ts';
+    const { useGlobalState } = await import(storeModule);
+    useGlobalState().openSettings.value.disableAnonymousUserCreateEmail = true;
+  });
+  await expect(page.getByTestId('login-form')).toBeVisible();
+  await expect(page.getByTestId('register-form')).toHaveCount(0);
+});
+
 test('standalone user login page fetches /user_api/open_settings only once', async ({ page }) => {
   let openSettingsRequests = 0;
   page.on('request', (request) => {
@@ -66,4 +79,78 @@ test('standalone user login page fetches /user_api/open_settings only once', asy
   await expect(loginPage.getByRole('button', { name: 'Login', exact: true })).toBeVisible();
   await page.waitForTimeout(300);
   expect(openSettingsRequests).toBe(1);
+});
+
+test('mailbox creation keeps a short prefix and domain on one row down to 320px', async ({ page }) => {
+  await page.goto(`${FRONTEND_URL}/en/`);
+  await page.getByRole('tab', { name: 'Create Email Address' }).click();
+  const name = page.getByTestId('register-address-name');
+  const domain = page.getByTestId('register-domain-select');
+  await name.locator('input').fill('longmailboxname12345');
+  for (const width of [320, 375, 390, 639, 640, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const input = (await name.boundingBox())!;
+    const select = (await domain.boundingBox())!;
+    expect(Math.abs(select.y - input.y), `domain alignment at ${width}px`).toBeLessThan(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect((await name.locator('input').boundingBox())!.width).toBeGreaterThan(50);
+  }
+});
+
+test('a long mailbox prefix leaves room to type on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route('**/open_api/settings', route => route.fulfill({
+    json: { domains: ['example.test'], enableUserCreateEmail: true, prefix: 'notifications' },
+  }));
+  await page.goto(`${FRONTEND_URL}/en/`);
+  await page.getByRole('tab', { name: 'Create Email Address' }).click();
+  const input = page.getByTestId('register-address-name').locator('input');
+  await input.fill('longmailboxname12345');
+  await expect(page.getByText('notifications', { exact: true })).toBeVisible();
+  expect(await input.evaluate(el => {
+    const style = getComputedStyle(el);
+    return el.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  })).toBeGreaterThan(50);
+});
+
+test('mobile users can switch to mailbox creation with the announcement open', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route('**/open_api/settings', route => route.fulfill({
+    json: { domains: ['example.test'], enableUserCreateEmail: true, announcement: '<a href="/help">Help</a><br>' + 'Site announcement<br>'.repeat(50) },
+  }));
+  await page.goto(`${FRONTEND_URL}/en/`);
+  const announcement = page.locator('.n-notification');
+  await expect(announcement).toBeVisible();
+  await expect(announcement.locator('.lucide-megaphone')).toBeVisible();
+  await expect(announcement.getByRole('link')).not.toHaveCSS('color', 'rgb(0, 0, 238)');
+  await expect(announcement).toBeInViewport({ ratio: 1 });
+  await page.getByRole('tab', { name: 'Create Email Address' }).click();
+  const form = page.getByTestId('register-form');
+  await expect(form).toBeInViewport();
+  await expect(announcement).toBeVisible();
+  const top = (await form.boundingBox())!.y;
+  await announcement.locator('.n-notification__close').click();
+  await expect(announcement).toBeHidden();
+  expect((await form.boundingBox())!.y).toBe(top);
+});
+
+test('the announcement moves to the top right at the tablet breakpoint', async ({ page }) => {
+  await page.route('**/open_api/settings', route => route.fulfill({
+    json: { domains: ['example.test'], enableUserCreateEmail: true, announcement: 'Site announcement<br>'.repeat(50) },
+  }));
+  await page.setViewportSize({ width: 767, height: 900 });
+  await page.goto(`${FRONTEND_URL}/en/`);
+  await expect(page.locator('.n-notification-container--bottom')).toBeVisible();
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(page.locator('.n-notification-container--top-right')).toBeVisible();
+  const createTab = page.getByRole('tab', { name: 'Create Email Address' });
+  await createTab.click({ trial: true });
+
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Page.setFontSizes', { fontSizes: { standard: 20 } });
+  await page.setViewportSize({ width: 800, height: 900 });
+  await expect(page.locator('.n-notification-container--top-right')).toBeVisible();
+  await createTab.click();
+  await expect(page.getByTestId('register-form')).toBeVisible();
+  await expect(page.locator('.n-notification')).toBeVisible();
 });
