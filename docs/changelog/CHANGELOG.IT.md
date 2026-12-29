@@ -19,6 +19,9 @@
 
 ### Funzionalità
 
+- feat: |UI| Modernizzazione delle pagine del Centro utente (Gestione indirizzi, Posta/Inviati/Composizione utente, Impostazioni e dialoghi Passkey, Associa indirizzo e callback OAuth2) con card, dialoghi e barre di ricerca coerenti con il tema.
+- feat: |UI| Modernizzazione delle pagine della casella principale (Composizione email, Impostazioni casella, Web Push, Risposta automatica, Allegati S3, Indirizzi locali e Modalità semplice) con card, dialoghi e controlli coerenti con il tema.
+- feat: |UI| Modernizzazione dei componenti principali di posta (Posta in arrivo, Inviati, riepilogo, lettore e selettore indirizzi) con barre degli strumenti, pannelli divisi e finestre di dialogo coerenti con il tema.
 - feat: |UI| Rinnova le viste di ingresso (Accesso, Barra indirizzi, Riscatto e Info) con card adattate al tema, spaziatura più pulita e modali responsive.
 - feat: |UI| Rinnova la barra superiore, il piè di pagina e la struttura con intestazione fissa, cambio rapido del tema e drawer a schermo intero su mobile con selettore tema a tre stati.
 - feat: |UI| Aggiunge le tre modalità tema (Automatico, Chiaro, Scuro) e 5 temi predefiniti chiari e scuri nelle impostazioni Aspetto.
@@ -38,7 +41,8 @@
 
 ### Correzioni di bug
 
-- fix: |Frontend| Segnalare le cartelle vuote e mostrare per intero la scheda delle impostazioni della casella sui dispositivi mobili. Rimuovere le caselle eliminate dall’elenco locale.
+- fix: |Frontend| Su schermi stretti, mostrare i titoli lunghi delle finestre di dialogo su più righe senza troncarli.
+- fix: |Frontend| Segnalare le cartelle vuote e mostrare per intero la scheda delle impostazioni della casella anche su schermi da 320 px. Rimuovere le caselle eliminate dall’elenco locale.
 - fix: |Frontend| Mostrare il nome della casella e il dominio sulla stessa riga se c’è spazio, centrare Turnstile e spostare il pulsante di aggiornamento in alto a destra.
 - fix: |Frontend| Tornare al modulo di accesso quando non è più possibile creare una casella e mantenere la selezione da tastiera al passaggio del mouse sulle opzioni disabilitate.
 - fix: |Frontend| Mantenere l’URL di destinazione quando si riprova a caricare una pagina dopo un errore di caricamento differito.

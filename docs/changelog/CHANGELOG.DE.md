@@ -19,6 +19,9 @@
 
 ### Neue Funktionen
 
+- feat: |UI| Benutzercenter-Seiten (Adressverwaltung, Benutzer-Posteingang/-Gesendet/-Verfassen, Benutzereinstellungen & Passkey-Dialoge, Adresse verknüpfen und OAuth2-Callback) mit themenbewussten Karten, Dialogen und Suchleisten modernisiert.
+- feat: |UI| Startseiten- und Postfach-Unteransichten (E-Mail senden, Postfacheinstellungen, Web Push, Automatische Antwort, S3-Anhänge, Lokale Adressen und Einfachmodus) mit themenbewussten Karten, Dialogen und Steuerelementen modernisiert.
+- feat: |UI| Kern-Mail-Komponenten (Posteingang, Gesendet, Mail-Zusammenfassung, Mail-Renderer und Adressauswahl) mit Theme-Toolbars, Split-Ansichten, Dialogen und Marken-Auswahlhervorhebung modernisiert.
 - feat: |UI| Überarbeitet die Einstiegsansichten (Anmeldung, Adressleiste, Einlösen, Über) mit themenbewussten Karten, saubereren Abständen und responsiven Dialogen.
 - feat: |UI| Überarbeitet Kopfzeile, Fußzeile und Seitenrahmen mit fixierter Navigationsleiste, schnellem Hell/Dunkel-Umschalter und Vollbild-Navigations-Drawer mit dreistufiger Themenauswahl auf Mobilgeräten.
 - feat: |UI| Fügt in den Darstellungseinstellungen die drei Themenmodi Automatisch, Hell und Dunkel sowie 5 integrierte helle und dunkle Farbschemata hinzu.
@@ -38,7 +41,8 @@
 
 ### Fehlerbehebungen
 
-- fix: |Frontend| Auf Mobilgeräten leere Ordner kennzeichnen und den Tab für die Postfacheinstellungen vollständig anzeigen. Gelöschte Postfächer aus der lokalen Liste entfernen.
+- fix: |Frontend| Lange Dialogtitel auf schmalen Bildschirmen umbrechen statt abschneiden.
+- fix: |Frontend| Auf Mobilgeräten leere Ordner kennzeichnen und den Tab für die Postfacheinstellungen auch bei 320 px Breite vollständig anzeigen. Gelöschte Postfächer aus der lokalen Liste entfernen.
 - fix: |Frontend| Bei genügend Platz Postfachname und Domain nebeneinander anzeigen, Turnstile zentrieren und die Schaltfläche zum Aktualisieren oben rechts platzieren.
 - fix: |Frontend| Zum Anmeldeformular zurückkehren, wenn kein Postfach mehr erstellt werden kann, und die Tastaturauswahl beim Überfahren deaktivierter Optionen beibehalten.
 - fix: |Frontend| Bei einem erneuten Ladeversuch nach fehlgeschlagenem Nachladen einer Seite bleibt die Ziel-URL erhalten.

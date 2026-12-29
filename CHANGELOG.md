@@ -19,6 +19,9 @@
 
 ### Features
 
+- feat: |UI| Modernize User Center pages (Address Management, User Inbox/Sent/Compose, User Settings & Passkey dialogs, Bind Address, and OAuth2 callback) with theme-aware cards, dialogs, and search toolbars.
+- feat: |UI| Modernize index mailbox pages (Send Mail composer, Mailbox Settings, Web Push, Auto Reply, S3 Attachments, Local Addresses, and Simple Mode) with theme-aware cards, dialogs, switches, and unified controls.
+- feat: |UI| Modernize core mail components (MailBox, SendBox, MailSummary, MailContentRenderer, AddressSelect) with theme-aware toolbars, split panes, dialogs, and brand-accented selection states.
 - feat: |UI| Refresh entry views (Login, Address Bar, Redeem, About) with theme-aware cards, cleaner spacing, and responsive modals.
 - feat: |UI| Refresh top navigation bar, footer, and page shell with sticky header, quick theme toggle, and fullscreen mobile drawer with tri-state theme switcher.
 - feat: |UI| Add Auto/Light/Dark theme modes with 5 built-in light and dark presets in Appearance settings.
@@ -38,7 +41,8 @@
 
 ### Bug Fixes
 
-- fix: |Frontend| Show empty folders and keep Mailbox Settings visible on mobile. Remove deleted mailboxes from the local list.
+- fix: |Frontend| Wrap long dialog titles instead of truncating them on narrow screens.
+- fix: |Frontend| Show empty folders and keep Mailbox Settings visible even on 320px screens. Remove deleted mailboxes from the local list.
 - fix: |Frontend| Keep the mailbox name and domain together when space allows, center Turnstile and move Refresh to the top right.
 - fix: |Frontend| Return to sign-in when mailbox creation becomes unavailable and keep keyboard selection when hovering over disabled options.
 - fix: |Frontend| Keep the destination URL when retrying a failed lazy-loaded page.

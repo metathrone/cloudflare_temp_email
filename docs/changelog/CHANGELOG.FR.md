@@ -19,6 +19,9 @@
 
 ### Fonctionnalités
 
+- feat: |UI| Modernisation des pages du centre utilisateur (Gestion des adresses, Boîte/Envoyés/Rédaction utilisateur, Paramètres et dialogues Passkey, Liaison d’adresse et retour OAuth2) avec des cartes, boîtes de dialogue et barres de recherche adaptées au thème.
+- feat: |UI| Modernisation des pages de boîte aux lettres (Rédaction d’e-mail, Paramètres du compte, Web Push, Réponse automatique, Pièces jointes S3, Adresses locales et Mode simplifié) avec des cartes, boîtes de dialogue et contrôles adaptés au thème.
+- feat: |UI| Modernisation des composants principaux de messagerie (boîte de réception, envoyés, résumé, lecteur et sélecteur d’adresse) avec barres d’outils, panneaux scindés et boîtes de dialogue adaptés au thème.
 - feat: |UI| Modernise les vues d’entrée (Connexion, Barre d’adresse, Échange de code et À propos) avec des cartes adaptées au thème, un espacement soigné et des modales responsives.
 - feat: |UI| Modernise la barre supérieure, le pied de page et la structure avec en-tête fixe, bascule rapide du thème et tiroir plein écran sur mobile avec sélecteur de thème à trois états.
 - feat: |UI| Ajoute les modes de thème Automatique, Clair et Sombre ainsi que 5 thèmes prédéfinis clairs et sombres dans les paramètres d’Apparence.
@@ -38,7 +41,8 @@
 
 ### Corrections des bugs
 
-- fix: |Interface| Sur mobile, signaler les dossiers vides et afficher en entier l’onglet des paramètres de la boîte. Retirer les boîtes supprimées de la liste locale.
+- fix: |Interface| Sur les écrans étroits, afficher les titres longs des boîtes de dialogue sur plusieurs lignes sans les tronquer.
+- fix: |Interface| Sur mobile, signaler les dossiers vides et afficher en entier l’onglet des paramètres de la boîte, même à 320 px de large. Retirer les boîtes supprimées de la liste locale.
 - fix: |Interface| Afficher le nom de la boîte et le domaine sur la même ligne si possible, centrer Turnstile et placer le bouton d’actualisation en haut à droite.
 - fix: |Interface| Revenir au formulaire de connexion lorsque la création de boîte mail devient indisponible et conserver la sélection au clavier au survol des options désactivées.
 - fix: |Interface| Conserver l’URL de destination lors d’une nouvelle tentative après l’échec du chargement différé d’une page.
