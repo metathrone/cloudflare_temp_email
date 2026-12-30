@@ -18,13 +18,12 @@ import MailBox from '../components/MailBox.vue';
 import SendBox from '../components/SendBox.vue';
 import AutoReply from './index/AutoReply.vue';
 import AccountSettings from './index/AccountSettings.vue';
-import Appearance from './common/Appearance.vue';
 import Webhook from './index/Webhook.vue';
 import Attachment from './index/Attachment.vue';
-import About from './common/About.vue';
 import SimpleIndex from './index/SimpleIndex.vue';
 
 const { loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex, inboxShowTotal } = useGlobalState()
+if (indexTab.value === 'appearance' || indexTab.value === 'about') indexTab.value = 'mailbox'
 const message = useMessage()
 const route = useRoute()
 const router = useRouter()
@@ -196,9 +195,6 @@ watch(() => route.query.mail_id, (mailId) => {
         <n-tab-pane name="accountSettings" :tab="t('mailboxSettings')">
           <AccountSettings />
         </n-tab-pane>
-        <n-tab-pane name="appearance" :tab="t('appearance')">
-          <Appearance :showUseSimpleIndex="true" />
-        </n-tab-pane>
         <n-tab-pane v-if="openSettings.enableAutoReply" name="auto_reply" :tab="t('auto_reply')">
           <AutoReply />
         </n-tab-pane>
@@ -207,9 +203,6 @@ watch(() => route.query.mail_id, (mailId) => {
         </n-tab-pane>
         <n-tab-pane v-if="openSettings.isS3Enabled" name="s3_attachment" :tab="t('s3Attachment')">
           <Attachment />
-        </n-tab-pane>
-        <n-tab-pane v-if="openSettings.enableIndexAbout" name="about" :tab="t('about')">
-          <About />
         </n-tab-pane>
       </n-tabs>
     </div>

@@ -19,6 +19,9 @@
 
 ### Features
 
+- feat: |UI| Complete migration and modern redesign of all Admin Console views (Users, Settings, OAuth2, Role Config, Global Mailbox Settings, Redeem Codes, Worker Config, Telegram, Webhook, AI Extract, IP Blacklist, Database, Maintenance, Create/Batch Create, Compose, Statistics, Sender Access, and Mobile Drawer) using self-owned UI components with zero Naive UI tags.
+- feat: |UI| Open Appearance from the header or mobile menu. Click the theme button to cycle through Auto, Light and Dark. The desktop button shows the selected mode.
+- feat: |UI| Modernize Admin Console layout with a grouped desktop sidebar and mobile drawer, and refresh Statistics, Mailboxes, Create/Batch Create, Admin Mail/Sent/Compose, and Sender Access pages with theme-aware cards, dialogs, and search toolbars.
 - feat: |UI| Modernize User Center pages (Address Management, User Inbox/Sent/Compose, User Settings & Passkey dialogs, Bind Address, and OAuth2 callback) with theme-aware cards, dialogs, and search toolbars.
 - feat: |UI| Modernize index mailbox pages (Send Mail composer, Mailbox Settings, Web Push, Auto Reply, S3 Attachments, Local Addresses, and Simple Mode) with theme-aware cards, dialogs, switches, and unified controls.
 - feat: |UI| Modernize core mail components (MailBox, SendBox, MailSummary, MailContentRenderer, AddressSelect) with theme-aware toolbars, split panes, dialogs, and brand-accented selection states.
@@ -41,6 +44,19 @@
 
 ### Bug Fixes
 
+- fix: |Frontend| Keep the admin sidebar title and toggle visible while scrolling the desktop menu.
+- fix: |Frontend| Collapse status and language labels before the main navigation on narrow desktop headers.
+- fix: |Frontend| Adapt single-choice controls to the available width and prevent early wrapping of the admin mail filter and sidebar shifts when switching menus.
+- fix: |Frontend| Keep the Apply button fully reachable in the admin statistics date picker on short screens.
+- fix: |Frontend| Keep the language menu within the mobile drawer so every language is reachable.
+- fix: |Frontend| Open messages in Inbox and Sent directly below the site header on mobile.
+- fix: |Frontend| Keep the Admin Console badge fully visible on narrow screens.
+- fix: |Frontend| Localize theme names, replace the duplicate About tab with About & Support, and redirect `/admin` to `/admin-portal` to avoid API routing conflicts.
+- fix: |Frontend| Keep page numbers fully visible when resizing and mirror pagination arrows in right-to-left layouts.
+- fix: |Frontend| Allow page scrolling over admin statistics charts while keeping Ctrl+wheel zoom.
+- fix: |Frontend| Keep pagination arrows fixed on a single row, let announcements use the full card width below the icon, and remove the floating back-to-top button.
+- fix: |Email| Ignore empty items and spaces around commas in `BLACK_LIST`. A trailing comma no longer blocks every incoming mail.
+- fix: |Frontend| Keep passkey details and actions visible on narrow screens.
 - fix: |Frontend| Wrap long dialog titles instead of truncating them on narrow screens.
 - fix: |Frontend| Show empty folders and keep Mailbox Settings visible even on 320px screens. Remove deleted mailboxes from the local list.
 - fix: |Frontend| Keep the mailbox name and domain together when space allows, center Turnstile and move Refresh to the top right.
