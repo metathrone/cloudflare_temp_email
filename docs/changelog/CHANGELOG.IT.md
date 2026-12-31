@@ -44,8 +44,14 @@
 
 ### Correzioni di bug
 
+- fix: |Frontend| Nascondere gli annunci laterali nel pannello di amministrazione quando la finestra è larga meno di 1440 px per lasciare più spazio alle tabelle.
+- fix: |Frontend| I risultati e la paginazione dei permessi di invio seguono l’ultima ricerca confermata. Su dispositivi mobili il menu delle azioni si apre al primo tocco.
+- fix: |Frontend| Allineare l’icona e il pulsante di chiusura dell’avviso alla prima riga di testo.
+- fix: |Frontend| Mantiene visibili gli stati dei permessi di invio e azzera il totale se la ricerca non restituisce risultati.
+- fix: |Frontend| Mostrare le autorizzazioni di invio revocate con un badge grigio nel pannello di amministrazione.
 - fix: |Frontend| Il titolo e il pulsante per comprimere la barra laterale restano visibili durante lo scorrimento del menu di amministrazione su desktop.
 - fix: |Frontend| Se lo spazio nella barra superiore su desktop è limitato, nascondere prima le etichette di stato e lingua e per ultime quelle della navigazione principale.
+- fix: |Frontend| Il messaggio selezionato non copre più la barra di navigazione durante lo scorrimento.
 - fix: |Frontend| Adattare i controlli a scelta singola allo spazio disponibile ed evitare che il filtro della posta vada a capo troppo presto e che la barra laterale si sposti al cambio di menu nel pannello di amministrazione.
 - fix: |Frontend| Rendere interamente visibile il pulsante Applica nel selettore di date delle statistiche di amministrazione sugli schermi bassi.
 - fix: |Frontend| Evitare che le prime lingue dell’elenco vengano tagliate nel menu su dispositivi mobili.

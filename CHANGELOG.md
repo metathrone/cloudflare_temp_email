@@ -44,8 +44,14 @@
 
 ### Bug Fixes
 
+- fix: |Frontend| Hide side ads in the admin portal below 1440px to give tables more room.
+- fix: |Frontend| Keep sender access results and pagination in sync with the latest submitted search and open mobile row actions on the first tap.
+- fix: |Frontend| Align the announcement icon and close button with the first line of text.
+- fix: |Frontend| Keep sender access statuses visible and reset the total when a search finds no addresses.
+- fix: |Frontend| Show revoked sending permissions with a neutral badge in the admin panel.
 - fix: |Frontend| Keep the admin sidebar title and toggle visible while scrolling the desktop menu.
 - fix: |Frontend| Collapse status and language labels before the main navigation on narrow desktop headers.
+- fix: |Frontend| Keep the selected email behind the navigation bar while scrolling.
 - fix: |Frontend| Adapt single-choice controls to the available width and prevent early wrapping of the admin mail filter and sidebar shifts when switching menus.
 - fix: |Frontend| Keep the Apply button fully reachable in the admin statistics date picker on short screens.
 - fix: |Frontend| Keep the language menu within the mobile drawer so every language is reachable.
