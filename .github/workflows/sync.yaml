@@ -2,7 +2,7 @@ name: Upstream Sync
 
 on:
   schedule:
-    - cron: "0 1 * * *" # Daily at 01:00 UTC
+    - cron: "0 1 * * 2" # Weekly on Tuesday at 01:00 UTC
   workflow_dispatch:
 
 jobs:
